@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #03050a;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  background: var(--bg);
+  color: theme("colors.ink");
+  font-feature-settings: "ss01", "cv01";
+  overflow-x: hidden;
+}
+
+/* Selection */
+::selection {
+  background: rgba(47, 216, 240, 0.25);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #03050a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#4c7dff, #8b6bff);
+  border-radius: 999px;
+  border: 2px solid #03050a;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Frosted glass panel */
+  .glass {
+    @apply border border-line bg-white/[0.03] backdrop-blur-xl;
+    background-image: linear-gradient(
+      to bottom right,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.01)
+    );
+  }
+
+  /* Animated glowing border wrapper. Put .glow-border on a relatively
+     positioned element; the conic ring sits behind via ::before. */
+  .glow-border {
+    position: relative;
+    isolation: isolate;
+  }
+  .glow-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from var(--angle, 0deg),
+      transparent 0%,
+      #2fd8f0 12%,
+      #8b6bff 28%,
+      transparent 45%,
+      transparent 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rotate-angle 6s linear infinite;
+    z-index: -1;
+    opacity: 0.7;
+  }
+
+  .text-gradient {
+    @apply bg-neon-gradient bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: border-flow 8s ease infinite;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.04] px-3 py-1 text-xs font-medium text-muted;
+  }
+
+  .mono {
+    font-family: theme("fontFamily.mono");
+  }
+
+  .focus-ring {
+    @apply outline-none ring-offset-2 ring-offset-void focus-visible:ring-2 focus-visible:ring-neon-cyan;
+  }
+
+  /* Keeps copy legible where the persistent particle scene crosses behind
+     it — layered soft shadow rather than a full backdrop, so the scene
+     still shows through around the letterforms. */
+  .text-scrim {
+    text-shadow:
+      0 0 2px rgba(3, 5, 10, 1),
+      0 0 10px rgba(3, 5, 10, 0.95),
+      0 2px 26px rgba(3, 5, 10, 0.95),
+      0 1px 3px rgba(3, 5, 10, 1);
+  }
+}
+
+/* Subtle film grain overlay — sits above the scene, below content. Fixed size
+   SVG noise tile so it never triggers a network request or layout cost. */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Scroll-scene canvas: fixed behind content, ignores pointer events. */
+.scene-canvas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -30;
+  pointer-events: none;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Explicit keyframes for animations used via inline `style` (not `animate-*`
+   classes), so Tailwind's purge can't strip them. Powers the solar-system
+   orbits and floating skill badges. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Recruiter-scan motif for the Résumé section. */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: stop all the decorative loops. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom cursor (desktop only, attached via JS) */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 999px;
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  transition: width 0.2s, height 0.2s, opacity 0.2s;
+}
+.cursor-ring.hovering {
+  width: 54px;
+  height: 54px;
+  opacity: 0.6;
+}
