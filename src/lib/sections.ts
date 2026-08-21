@@ -77,9 +77,3 @@ export const SECTIONS: SectionDef[] = [
 ];
 
 export const NAV_SECTIONS = SECTIONS.filter((s) => s.inNav);
-
-export const PROFESSIONAL_PATH = ["intelligence", "skills", "projects", "experience", "contact"];
-export const CREATIVE_PATH = ["beyond", "contact"];
-
-export const sceneForSection = (id: string): SceneState =>
-  SECTIONS.find((s) => s.id === id)?.scene ?? "cloud";

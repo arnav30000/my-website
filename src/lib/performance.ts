@@ -1,6 +1,6 @@
 /** Particle-count tiers by rough device capability. Desktop/tablet/mobile only —
  * a static, low-power fallback (SceneFallback) covers everything below mobile. */
-export const PARTICLE_COUNTS = {
+const PARTICLE_COUNTS = {
   desktop: 18000,
   tablet: 9000,
   mobile: 4500,

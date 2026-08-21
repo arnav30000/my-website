@@ -4,7 +4,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-export type PathSampler = (t: number) => [number, number, number];
+type PathSampler = (t: number) => [number, number, number];
 
 interface EnergyPulsesProps {
   /** One or more parametric paths (t in 0..1) that pulses travel along, looping. */

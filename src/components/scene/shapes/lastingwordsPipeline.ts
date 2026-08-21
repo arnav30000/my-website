@@ -1,10 +1,10 @@
-export interface PipelineStage {
+interface PipelineStage {
   cx: number;
   label: string;
 }
 
 /** Four stages left to right the message capsule visibly moves through. */
-export const PIPELINE_STAGES: PipelineStage[] = [
+const PIPELINE_STAGES: PipelineStage[] = [
   { cx: -6, label: "Capture" },
   { cx: -2, label: "Server" },
   { cx: 2, label: "Storage" },

@@ -2,15 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-/** Returns true once mounted on the client (avoids hydration mismatch). */
-export function useMounted(): boolean {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted;
-}
-
 /** Matches a media query, SSR-safe. */
-export function useMediaQuery(query: string): boolean {
+function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(false);
   useEffect(() => {
     const mql = window.matchMedia(query);

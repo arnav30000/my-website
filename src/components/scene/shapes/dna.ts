@@ -5,7 +5,7 @@ export interface DNAResult {
 }
 
 /** Shared helix geometry — used by particle placement, the glowing curve overlay and energy pulses so every visual stays mathematically consistent. */
-export const HELIX_TURNS = 7;
+const HELIX_TURNS = 7;
 export const HELIX_HEIGHT = 16;
 export const HELIX_RADIUS_HERO = 2.3;
 export const HELIX_RADIUS_ABOUT = 4.0;

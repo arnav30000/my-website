@@ -52,9 +52,8 @@ export const viewport: Viewport = {
 };
 
 /**
- * Person + WebSite structured data (schema.org, JSON-LD). Lets search
- * engines and LLM crawlers parse who this site is about and what it links
- * to without inferring it from prose — see also /llms.txt and robots.ts.
+ * Person + WebSite structured data (schema.org, JSON-LD). Lets search engines
+ * parse who this site is about and what it links to without inferring it from prose.
  */
 function buildStructuredData() {
   return {

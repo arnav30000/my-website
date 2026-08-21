@@ -30,12 +30,12 @@ export interface ExperienceItem {
   link?: string;
 }
 
-export interface ProjectArchitectureNode {
+interface ProjectArchitectureNode {
   label: string;
   detail: string;
 }
 
-export interface ProjectScreenshot {
+interface ProjectScreenshot {
   id: string;
   title: string;
   /** Path inside /public, e.g. "/screenshots/lastingwords/lastingwords-01-signin.webp" */
@@ -342,11 +342,3 @@ export const resumeIntelligence = {
   toolsUsed: ["Next.js", "Tailwind CSS", "Gemini API", "AWS S3", "MySQL", "Docker", "Git", "JUnit 5"],
   educationSnapshot: "BSc Computer Science (Honours), University College Cork, 2024–2028",
 };
-
-/** Status pills shown across the mission-control UI. */
-export const statusPills = [
-  "Open to SWE Internships",
-  "Resume Loaded",
-  "Projects Indexed",
-  "Skills Online",
-];

@@ -8,12 +8,12 @@
  * only, independent of the persistent global scene's shape set.
  */
 
-export const ARM_ANGLES = [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4] as const;
-export const ARM_LENGTH = 1.15;
-export const ROTOR_RADIUS = 0.34;
+const ARM_ANGLES = [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4] as const;
+const ARM_LENGTH = 1.15;
+const ROTOR_RADIUS = 0.34;
 
 /** The four rotor-hub positions, [x, y, z] — used for both the rotor rings and the arm lines. */
-export const ROTOR_CENTERS: [number, number, number][] = ARM_ANGLES.map((angle) => [
+const ROTOR_CENTERS: [number, number, number][] = ARM_ANGLES.map((angle) => [
   Math.cos(angle) * ARM_LENGTH,
   Math.sin(angle) * ARM_LENGTH,
   0,

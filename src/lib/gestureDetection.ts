@@ -17,7 +17,7 @@ export interface NormalizedPoint {
   y: number;
 }
 
-export type ScrollZone = "up" | "down";
+type ScrollZone = "up" | "down";
 
 export interface ScrollIntent {
   /** Which side of the neutral zone the hand is currently in, or null if centered. */
