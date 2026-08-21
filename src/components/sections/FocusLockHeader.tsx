@@ -2,7 +2,7 @@
 
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
-/** Small "focus lock" icon + label, used to head each Beyond Code sub-block. */
+/** Small animated icon + heading, used to head each Beyond Code sub-block. */
 export function FocusLockHeader({ label }: { label: string }) {
   const reduced = usePrefersReducedMotion();
 
@@ -18,7 +18,6 @@ export function FocusLockHeader({ label }: { label: string }) {
       </div>
       <div>
         <h3 className="text-lg font-bold">{label}</h3>
-        <p className="mono text-xs text-neon-cyan">FOCUS LOCKED</p>
       </div>
     </div>
   );
