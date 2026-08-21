@@ -12,6 +12,7 @@ const ACCENT_BY_STATE: Record<SceneState, string> = {
   about: "#2FD8F0",
   skills: "#2FD8F0",
   "project-species": "#6EE7A8",
+  "project-truck": "#FFB347",
   "project-lastingwords": "#8B6BFF",
   "project-game": "#FF5FD2",
   proof: "#2FD8F0",
@@ -30,6 +31,7 @@ const SIZE_BY_STATE: Record<SceneState, number> = {
   about: 0.085,
   skills: 0.07,
   "project-species": 0.075,
+  "project-truck": 0.07,
   "project-lastingwords": 0.075,
   "project-game": 0.06,
   proof: 0.065,
@@ -53,6 +55,7 @@ const CAMERA_BY_STATE: Record<SceneState, CameraTarget> = {
   about: { position: [2.2, 0.4, 10.5], fov: 46 },
   skills: { position: [0, 0.8, 9], fov: 44 },
   "project-species": { position: [0.5, 0.6, 10], fov: 44 },
+  "project-truck": { position: [0.2, 0.1, 13.5], fov: 46 },
   "project-lastingwords": { position: [0, 0, 13], fov: 46 },
   "project-game": { position: [0, 5.5, 8], fov: 46 },
   proof: { position: [0, 0, 13], fov: 48 },
@@ -63,6 +66,83 @@ const CAMERA_BY_STATE: Record<SceneState, CameraTarget> = {
   identity: { position: [0, 0, 13], fov: 46 },
   contact: { position: [0, 0, 16], fov: 50 },
 };
+
+/**
+ * -------------------------------------------------------------------------
+ * Pre-Skills-only choreography. Everything in this block only ever runs
+ * while `preSkillsProgressRef.current < 1` (i.e. somewhere between the top
+ * of Hero and the moment Skills' own discrete trigger takes over). Once
+ * progress reaches 1, none of this executes again and the component falls
+ * back byte-for-byte to the pre-existing discrete sceneState behaviour.
+ * -------------------------------------------------------------------------
+ */
+type PreSkillsShapeKey = "column" | "dna" | "loosen" | "network";
+
+interface PreSkillsSegment {
+  from: number;
+  to: number;
+  a: PreSkillsShapeKey;
+  b: PreSkillsShapeKey;
+}
+
+/** Mirrors the brief's 0-18 / 18-38 / 38-58 / 58-75 / 75-92 / 92-100 staging. */
+const PRESKILLS_SEGMENTS: PreSkillsSegment[] = [
+  { from: 0.0, to: 0.18, a: "column", b: "column" },
+  { from: 0.18, to: 0.38, a: "column", b: "dna" },
+  { from: 0.38, to: 0.58, a: "dna", b: "dna" },
+  { from: 0.58, to: 0.75, a: "dna", b: "loosen" },
+  { from: 0.75, to: 0.92, a: "loosen", b: "network" },
+  { from: 0.92, to: 1.0, a: "network", b: "network" },
+];
+
+interface PreSkillsCameraKeyframe {
+  p: number;
+  position: [number, number, number];
+  fov: number;
+}
+
+/** The final keyframe intentionally equals CAMERA_BY_STATE.skills so the
+ * handoff to the discrete system never produces a camera jump. */
+const PRESKILLS_CAMERA: PreSkillsCameraKeyframe[] = [
+  { p: 0.0, position: [0, 0, 15.5], fov: 50 },
+  { p: 0.18, position: [0, 0, 15.5], fov: 50 },
+  { p: 0.38, position: [0, 0.1, 13], fov: 47 },
+  { p: 0.58, position: [0, 0.25, 10.8], fov: 45 },
+  { p: 0.75, position: [0, 0.15, 12], fov: 46 },
+  { p: 0.92, position: [0, 0.8, 9.4], fov: 44.3 },
+  { p: 1.0, position: CAMERA_BY_STATE.skills.position, fov: CAMERA_BY_STATE.skills.fov },
+];
+
+function resolvePreSkillsCamera(progress: number): CameraTarget {
+  let lo = PRESKILLS_CAMERA[0];
+  let hi = PRESKILLS_CAMERA[PRESKILLS_CAMERA.length - 1];
+  for (let i = 0; i < PRESKILLS_CAMERA.length - 1; i += 1) {
+    if (progress >= PRESKILLS_CAMERA[i].p && progress <= PRESKILLS_CAMERA[i + 1].p) {
+      lo = PRESKILLS_CAMERA[i];
+      hi = PRESKILLS_CAMERA[i + 1];
+      break;
+    }
+  }
+  const span = hi.p - lo.p || 1;
+  const t = THREE.MathUtils.clamp((progress - lo.p) / span, 0, 1);
+  return {
+    position: [
+      THREE.MathUtils.lerp(lo.position[0], hi.position[0], t),
+      THREE.MathUtils.lerp(lo.position[1], hi.position[1], t),
+      THREE.MathUtils.lerp(lo.position[2], hi.position[2], t),
+    ],
+    fov: THREE.MathUtils.lerp(lo.fov, hi.fov, t),
+  };
+}
+
+/** Keeps the structure clear of the left-side content-safe zone through most
+ * of the sequence, easing back to centred (0) right as Skills takes over. */
+function resolvePreSkillsXOffset(progress: number): number {
+  const HOLD = 2.1;
+  if (progress < 0.85) return HOLD;
+  const t = THREE.MathUtils.clamp((progress - 0.85) / 0.15, 0, 1);
+  return THREE.MathUtils.lerp(HOLD, 0, t);
+}
 
 /** Soft circular sprite so points read as glowing dots rather than hard squares. */
 function useDotTexture(): THREE.Texture {
@@ -96,6 +176,10 @@ interface ParticleFieldProps {
   reducedMotion: boolean;
   /** 1 on desktop/tablet, reduced on mobile so camera choreography stays gentle. */
   intensity: number;
+  /** 0..1 across Hero -> Skills; read directly (no re-renders). >=1 means
+   * "handed off" — every branch below falls back to the untouched discrete
+   * sceneState behaviour used by Skills and every section after it. */
+  preSkillsProgressRef?: React.RefObject<number>;
 }
 
 export function ParticleField({
@@ -104,6 +188,7 @@ export function ParticleField({
   count,
   reducedMotion,
   intensity,
+  preSkillsProgressRef,
 }: ParticleFieldProps) {
   const groupRef = useRef<THREE.Group>(null);
   const pointsRef = useRef<THREE.Points>(null);
@@ -124,6 +209,17 @@ export function ParticleField({
   const currentSize = useRef(SIZE_BY_STATE.cloud);
   const breatheAmount = useRef(0);
   const breathePhase = useRef(0);
+  const groupXOffset = useRef(0);
+
+  const preSkillsShapes = useMemo(
+    () => ({
+      column: shapeSet.preSkills.heroColumn,
+      dna: shapeSet.positions.hero,
+      loosen: shapeSet.preSkills.dnaLoosen,
+      network: shapeSet.positions.skills,
+    }),
+    [shapeSet]
+  );
 
   const rungSegCount = pairsToSegmentCount(shapeSet.dnaRungPairs);
   const hubSegCount = pairsToSegmentCount(shapeSet.networkHubPairs);
@@ -148,15 +244,36 @@ export function ParticleField({
 
   useEffect(() => () => texture.dispose(), [texture]);
 
-  const showDnaLines = sceneState === "hero" || sceneState === "about";
-  const showNetworkLines = sceneState === "skills" || sceneState === "proof";
-
   useFrame((state, delta) => {
-    const target = shapeSet.positions[sceneState];
-    const k = reducedMotion ? 1 : Math.min(1, delta * 2.4);
+    const rawProgress = preSkillsProgressRef?.current ?? undefined;
+    const preSkillsActive =
+      !reducedMotion && rawProgress !== undefined && rawProgress < 0.999;
 
-    for (let i = 0; i < current.length; i += 1) {
-      current[i] += (target[i] - current[i]) * k;
+    if (preSkillsActive) {
+      // -- Pre-Skills path: direct, scrubbed keyframe blend. No time-based
+      // lerp on position — the value is already exactly where scroll says
+      // it should be, so it stays perfectly reversible with zero lag. --
+      const progress = rawProgress as number;
+      let segment = PRESKILLS_SEGMENTS[0];
+      for (const s of PRESKILLS_SEGMENTS) {
+        if (progress >= s.from) segment = s;
+      }
+      const span = segment.to - segment.from || 1;
+      const localT = THREE.MathUtils.clamp((progress - segment.from) / span, 0, 1);
+      const shapeA = preSkillsShapes[segment.a];
+      const shapeB = preSkillsShapes[segment.b];
+
+      for (let i = 0; i < current.length; i += 1) {
+        current[i] = shapeA[i] + (shapeB[i] - shapeA[i]) * localT;
+      }
+    } else {
+      // -- Unchanged discrete-state path used by Skills and every section
+      // after it (and as the reduced-motion fallback before Skills too). --
+      const target = shapeSet.positions[sceneState];
+      const k = reducedMotion ? 1 : Math.min(1, delta * 2.4);
+      for (let i = 0; i < current.length; i += 1) {
+        current[i] += (target[i] - current[i]) * k;
+      }
     }
 
     const posAttr = pointsRef.current?.geometry.attributes.position as
@@ -164,6 +281,21 @@ export function ParticleField({
       | undefined;
     if (posAttr) {
       posAttr.needsUpdate = true;
+    }
+
+    // Rung/hub line visibility tracks whichever system currently owns the
+    // shape: the scrubbed progress while pre-Skills is active, the discrete
+    // sceneState once handed off — so the lines never fall out of sync with
+    // what the main particles are actually doing this frame.
+    if (rungLinesRef.current) {
+      rungLinesRef.current.visible = preSkillsActive
+        ? rawProgress! >= 0.16 && rawProgress! < 0.62
+        : sceneState === "hero" || sceneState === "about";
+    }
+    if (hubLinesRef.current) {
+      hubLinesRef.current.visible = preSkillsActive
+        ? rawProgress! >= 0.74
+        : sceneState === "skills" || sceneState === "proof";
     }
 
     if (rungLinesRef.current) {
@@ -217,10 +349,21 @@ export function ParticleField({
       groupRef.current.scale.setScalar(scale);
     }
 
-    // Camera choreography: ease toward the active state's framing, with a
-    // small pointer-parallax offset layered on top (disabled under reduced motion).
+    // Content-safe horizontal framing, pre-Skills only — eases back to
+    // exactly centred well before handoff so every later state (which never
+    // touches position.x) sees it settled at 0.
+    if (groupRef.current) {
+      const xTarget = preSkillsActive ? resolvePreSkillsXOffset(rawProgress as number) : 0;
+      groupXOffset.current += (xTarget - groupXOffset.current) * Math.min(1, delta * 3);
+      groupRef.current.position.x = groupXOffset.current;
+    }
+
+    // Camera choreography: ease toward the active framing, with a small
+    // pointer-parallax offset layered on top (disabled under reduced motion).
     const cam = state.camera as THREE.PerspectiveCamera;
-    const camTarget = CAMERA_BY_STATE[sceneState];
+    const camTarget = preSkillsActive
+      ? resolvePreSkillsCamera(rawProgress as number)
+      : CAMERA_BY_STATE[sceneState];
     const parallaxX = reducedMotion ? 0 : pointer.current.x * 0.5 * intensity;
     const parallaxY = reducedMotion ? 0 : -pointer.current.y * 0.35 * intensity;
     const camK = reducedMotion ? 1 : Math.min(1, delta * 1.1);
@@ -253,7 +396,7 @@ export function ParticleField({
       </points>
 
       {rungSegCount > 0 && (
-        <lineSegments ref={rungLinesRef} visible={showDnaLines}>
+        <lineSegments ref={rungLinesRef} visible={false}>
           <bufferGeometry>
             <bufferAttribute attach="attributes-position" args={[rungBuffer, 3]} />
           </bufferGeometry>
@@ -268,7 +411,7 @@ export function ParticleField({
       )}
 
       {hubSegCount > 0 && (
-        <lineSegments ref={hubLinesRef} visible={showNetworkLines}>
+        <lineSegments ref={hubLinesRef} visible={false}>
           <bufferGeometry>
             <bufferAttribute attach="attributes-position" args={[hubBuffer, 3]} />
           </bufferGeometry>

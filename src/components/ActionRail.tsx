@@ -10,7 +10,7 @@ const IDS = SECTIONS.map((s) => s.id);
 const ACTIONS = [
   {
     key: "resume",
-    label: "Download résumé",
+    label: "Download resume",
     href: social.resumePdf,
     download: true,
     icon: (

@@ -13,7 +13,7 @@ const stackAndTools = Array.from(
 const fit = [...resumeIntelligence.bestFitRoles, ...resumeIntelligence.projectDomains];
 
 /**
- * Résumé — "The résumé, parsed". A visual recruiter summary, not a
+ * Resume — "The resume, parsed". A visual recruiter summary, not a
  * dashboard: three larger asymmetric groups instead of six uniform cards,
  * with a scan-line motif standing in for "a recruiter scanning the profile"
  * rather than any claim of AI analysis.
@@ -27,10 +27,10 @@ export function ResumeSection() {
       eyebrow="Recruiter Snapshot"
       title={
         <>
-          The résumé, <span className="text-gradient">parsed</span>
+          The resume, <span className="text-gradient">parsed</span>
         </>
       }
-      subtitle="What a recruiter would pull from this résumé in thirty seconds — stack, fit and strengths, no spin."
+      subtitle="The stack, fit, and strengths you'd pull from my resume in thirty seconds."
     >
       <div className="relative">
         {!reduced && (
@@ -102,7 +102,7 @@ export function ResumeSection() {
                 download
                 ariaLabel="Download full resume PDF"
               >
-                Download Full Résumé
+                Resume
               </MagneticButton>
             </GlowCard>
           </motion.div>

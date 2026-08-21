@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { SceneState } from "@/lib/sections";
@@ -13,29 +13,60 @@ const STRANDS = [0, Math.PI];
 interface DNAGlowProps {
   sceneState: SceneState;
   reducedMotion: boolean;
+  /** When provided, opacity/radius follow the pre-Skills scrub progress
+   * instead of the discrete sceneState — keeping the curve overlay in sync
+   * with the same window the main particle blend uses for its DNA phase. */
+  preSkillsProgressRef?: React.RefObject<number>;
 }
 
 /**
  * A dense curve of points tracing the exact helix formula — reads as a
  * luminous connecting line rather than a wireframe — plus a handful of
- * bright pulses travelling along each strand. Fades in for hero/about and
- * stays out of the way (opacity 0, no per-frame cost beyond the lerp) for
- * every other scene state.
+ * bright pulses travelling along each strand. Fades in for the DNA phase and
+ * stays out of the way (opacity 0, no per-frame cost beyond the lerp)
+ * everywhere else.
  */
-export function DNAGlow({ sceneState, reducedMotion }: DNAGlowProps) {
+export function DNAGlow({ sceneState, reducedMotion, preSkillsProgressRef }: DNAGlowProps) {
   const pointsRef = useRef<THREE.Points>(null);
   const materialRef = useRef<THREE.PointsMaterial>(null);
   const radiusRef = useRef(HELIX_RADIUS_HERO);
   const opacityRef = useRef(0);
+  const lastActiveRef = useRef(false);
+  const [pulsesActive, setPulsesActive] = useState(false);
   const positions = useMemo(
     () => new Float32Array(STRANDS.length * STRAND_SAMPLES * 3),
     []
   );
 
-  const active = sceneState === "hero" || sceneState === "about";
-
   useFrame((state, delta) => {
-    const radiusTarget = sceneState === "about" ? HELIX_RADIUS_ABOUT : HELIX_RADIUS_HERO;
+    const progress = preSkillsProgressRef?.current ?? undefined;
+    const preSkillsActive = !reducedMotion && progress !== undefined && progress < 0.999;
+
+    let active: boolean;
+    let radiusTarget: number;
+    if (preSkillsActive) {
+      const p = progress as number;
+      active = p >= 0.18 && p < 0.66;
+      // Widen right through the "loosen" stage so the strands visibly
+      // spread apart just before they let go of the rungs.
+      radiusTarget = THREE.MathUtils.lerp(
+        HELIX_RADIUS_HERO,
+        HELIX_RADIUS_ABOUT,
+        THREE.MathUtils.smoothstep(p, 0.5, 0.66)
+      );
+    } else {
+      active = sceneState === "hero" || sceneState === "about";
+      radiusTarget = sceneState === "about" ? HELIX_RADIUS_ABOUT : HELIX_RADIUS_HERO;
+    }
+
+    // Pulses need an up-to-date boolean each frame (unlike `sceneState`,
+    // `progress` is a ref and doesn't trigger re-renders) — but state should
+    // only actually update on real transitions, not every frame.
+    if (active !== lastActiveRef.current) {
+      lastActiveRef.current = active;
+      setPulsesActive(active);
+    }
+
     const k = reducedMotion ? 1 : Math.min(1, delta * 2.2);
     radiusRef.current += (radiusTarget - radiusRef.current) * k;
     opacityRef.current += ((active ? 1 : 0) - opacityRef.current) * Math.min(1, delta * 3);
@@ -69,6 +100,8 @@ export function DNAGlow({ sceneState, reducedMotion }: DNAGlowProps) {
     []
   );
 
+  const pulsesVisible = !reducedMotion && pulsesActive;
+
   return (
     <>
       <points ref={pointsRef}>
@@ -93,7 +126,7 @@ export function DNAGlow({ sceneState, reducedMotion }: DNAGlowProps) {
         speed={0.12}
         color="#ffffff"
         size={0.15}
-        visible={active && !reducedMotion}
+        visible={pulsesVisible}
       />
     </>
   );

@@ -99,7 +99,7 @@ export function MiniTerminal() {
         <span className="h-2.5 w-2.5 rounded-full bg-neon-magenta/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-neon-cyan/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-neon-lime/70" />
-        <span className="mono ml-2 text-[11px] text-muted">arnav@universe — interactive</span>
+        <span className="mono ml-2 text-[11px] text-muted">arnav@universe · interactive</span>
       </div>
 
       <div className="mono max-h-44 space-y-1 overflow-y-auto text-xs">

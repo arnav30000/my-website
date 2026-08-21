@@ -26,11 +26,20 @@ export interface ExperienceItem {
   bullets: string[];
   tech: string[];
   impact?: string;
+  /** Live URL of shipped production work, if publicly viewable. */
+  link?: string;
 }
 
 export interface ProjectArchitectureNode {
   label: string;
   detail: string;
+}
+
+export interface ProjectScreenshot {
+  id: string;
+  title: string;
+  /** Path inside /public, e.g. "/screenshots/lastingwords/lastingwords-01-signin.webp" */
+  src: string;
 }
 
 export interface ProjectItem {
@@ -50,6 +59,8 @@ export interface ProjectItem {
    * TODO: Replace with real architecture details if you want more precision.
    */
   architecture: ProjectArchitectureNode[];
+  /** Real product screenshots, shown in the Screenshots modal when present. */
+  screenshots?: ProjectScreenshot[];
 }
 
 export interface SkillCategory {
@@ -77,7 +88,7 @@ export const profile = {
     "Third-year Computer Science student building full-stack and API-driven systems, working toward backend and distributed systems.",
   // Internship-focused one-liner.
   pitch:
-    "Open to Software Engineering internships. Full-stack and applied-ML experience across two internships — comfortable in Python, Java, JavaScript, and TypeScript.",
+    "Open to Software Engineering internships. Full-stack and applied-ML experience across two internships, comfortable in Python, Java, JavaScript, and TypeScript.",
   summary:
     "Third-year (from September 2026) BSc Computer Science student at University College Cork. Full-stack and API integration experience across two internships in edtech and embedded systems. Building toward backend and distributed-systems work.",
 };
@@ -122,6 +133,7 @@ export const experience: ExperienceItem[] = [
     ],
     tech: ["React", "Next.js", "Tailwind CSS"],
     impact: "Production frontend with modern React patterns",
+    link: "https://www.duniya.ie/",
   },
   {
     role: "Software Engineer Intern",
@@ -136,10 +148,33 @@ export const experience: ExperienceItem[] = [
     ],
     tech: ["Python", "RNN", "LSTM", "Transformers", "CNN", "GAN"],
     impact: "Applied ML in a production setting",
+    link: "https://eldtcertify.com/",
   },
 ];
 
 export const projects: ProjectItem[] = [
+  {
+    id: "eldtcertify",
+    title: "ELDTCertify: ELDT E-Learning Platform",
+    tagline: "End-to-end certification platform for CIVET",
+    description:
+      "An end-to-end e-learning and certification platform for ELDT (Entry Level Driver Training), built during the CIVET Global Technology Services internship and shipped to production.",
+    tech: ["Python", "JavaScript"],
+    features: [
+      "End-to-end learner flow: coursework through certification",
+      "Contributed to architecture and production development alongside senior engineers at CIVET",
+      "Live production deployment",
+    ],
+    domain: "Edtech / Full-stack",
+    links: {
+      demo: "https://eldtcertify.com/",
+      // TODO: Add GitHub repo link if available
+    },
+    architecture: [
+      { label: "Platform", detail: "End-to-end ELDT e-learning and certification flow" },
+      { label: "Delivery", detail: "Built and shipped during CIVET internship" },
+    ],
+  },
   {
     id: "species-identifier",
     title: "AI-Powered Species Identifier",
@@ -156,19 +191,19 @@ export const projects: ProjectItem[] = [
     ],
     domain: "Applied AI / Full-stack",
     links: {
-      // TODO: Add project demo link
+      demo: "https://species-identify.vercel.app/",
       // TODO: Add GitHub repo link
     },
     architecture: [
       { label: "Frontend", detail: "Next.js + Tailwind UI, live video/canvas preview" },
       { label: "Inference", detail: "Streaming pipeline, prompt engineering, retry/backoff" },
-      { label: "API", detail: "Google Gemini API — structured JSON output" },
-      { label: "Deployment", detail: "Next.js — Vercel-ready build" },
+      { label: "API", detail: "Google Gemini API: structured JSON output" },
+      { label: "Deployment", detail: "Next.js: Vercel-ready build" },
     ],
   },
   {
     id: "lastingwords",
-    title: "LastingWords — Legacy Messaging Platform",
+    title: "LastingWords: Legacy Messaging Platform",
     tagline: "Posthumous message delivery, built to last",
     description:
       "A full-stack platform for storing and delivering posthumous messages, focused on long-term content preservation and data integrity.",
@@ -187,9 +222,41 @@ export const projects: ProjectItem[] = [
     },
     architecture: [
       { label: "Frontend", detail: "JavaScript UI, Google Sign-In flow" },
-      { label: "Backend", detail: "PHP — session auth, delivery scheduling, dead-man-switch logic" },
-      { label: "Database", detail: "MySQL — accounts, messages, pricing tiers" },
-      { label: "Storage", detail: "AWS S3 — encrypted-at-rest media uploads" },
+      { label: "Backend", detail: "PHP: session auth, delivery scheduling, dead-man-switch logic" },
+      { label: "Database", detail: "MySQL: accounts, messages, pricing tiers" },
+      { label: "Storage", detail: "AWS S3: encrypted-at-rest media uploads" },
+    ],
+    screenshots: [
+      {
+        id: "signin",
+        title: "Sign in",
+        src: "/screenshots/lastingwords/lastingwords-01-signin.webp",
+      },
+      {
+        id: "dashboard-welcome",
+        title: "Dashboard welcome",
+        src: "/screenshots/lastingwords/lastingwords-02-dashboard-welcome.webp",
+      },
+      {
+        id: "dashboard",
+        title: "Dashboard",
+        src: "/screenshots/lastingwords/lastingwords-03-dashboard.webp",
+      },
+      {
+        id: "create-message",
+        title: "Create a message",
+        src: "/screenshots/lastingwords/lastingwords-04-create-message.webp",
+      },
+      {
+        id: "message-details",
+        title: "Message details & recipients",
+        src: "/screenshots/lastingwords/lastingwords-05-message-details.webp",
+      },
+      {
+        id: "view-messages",
+        title: "View messages",
+        src: "/screenshots/lastingwords/lastingwords-06-view-messages.webp",
+      },
     ],
   },
   {
@@ -211,7 +278,7 @@ export const projects: ProjectItem[] = [
     },
     architecture: [
       { label: "Render", detail: "HTML5 Canvas draw loop, sprite animation" },
-      { label: "Logic", detail: "Vanilla JS — physics, collision, scoring" },
+      { label: "Logic", detail: "Vanilla JS: physics, collision, scoring" },
       { label: "AI", detail: "Enemy patterns + boss state machine" },
       { label: "Assets", detail: "Event-driven asset handling" },
     ],
@@ -273,7 +340,7 @@ export const resumeIntelligence = {
     "Applied ML model training",
   ],
   toolsUsed: ["Next.js", "Tailwind CSS", "Gemini API", "AWS S3", "MySQL", "Docker", "Git", "JUnit 5"],
-  educationSnapshot: "BSc Computer Science (Honours), University College Cork — 2024–2028",
+  educationSnapshot: "BSc Computer Science (Honours), University College Cork, 2024–2028",
 };
 
 /** Status pills shown across the mission-control UI. */

@@ -25,5 +25,5 @@ export function SceneController({ ready }: { ready: boolean }) {
     return <SceneFallback />;
   }
 
-  return <DigitalGenomeScene sceneState={sceneState} reducedMotion={false} />;
+  return <DigitalGenomeScene sceneState={sceneState} reducedMotion={false} ready={ready} />;
 }

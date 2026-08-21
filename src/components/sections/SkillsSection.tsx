@@ -45,11 +45,11 @@ export function SkillsSection() {
           The stack, <span className="text-gradient">decoded by category</span>
         </>
       }
-      subtitle="Every skill here is pulled straight from the resume — grouped, not inflated. Select one to see where it's been used."
+      subtitle="Everything here is from my resume, sorted into groups. Click a skill to see which project used it."
     >
       <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
         {/* category selector — thin accent bars, not boxed buttons */}
-        <motion.div variants={revealItem} className="flex flex-col">
+        <motion.div variants={revealItem} className="scrim-plate flex flex-col">
           {skillCategories.map((cat) => (
             <button
               key={cat.name}
@@ -65,26 +65,26 @@ export function SkillsSection() {
             >
               <span
                 className={cn(
-                  "text-base font-semibold transition-colors",
+                  "text-scrim text-base font-semibold transition-colors",
                   active === cat.name ? "text-ink" : "text-muted group-hover:text-ink"
                 )}
               >
                 {cat.name}
               </span>
-              <span className="mono text-xs text-muted">{cat.skills.length}</span>
+              <span className="text-scrim mono text-xs text-muted">{cat.skills.length}</span>
             </button>
           ))}
         </motion.div>
 
         {/* node view — floats directly over the scene, no card chrome */}
-        <motion.div variants={revealItem} className="relative min-h-[320px] py-2">
+        <motion.div variants={revealItem} className="scrim-plate relative min-h-[320px] py-2">
           <div
             className="pointer-events-none absolute inset-0 -z-10 opacity-50"
             style={{
               background: `radial-gradient(480px circle at 30% 40%, ${current.accent}1c, transparent 70%)`,
             }}
           />
-          <div className="mono mb-6 text-[11px] uppercase tracking-[0.2em] text-muted">
+          <div className="text-scrim mono mb-6 text-[11px] uppercase tracking-[0.2em] text-muted">
             {current.name} · {current.skills.length} nodes
           </div>
           <motion.div
@@ -132,7 +132,7 @@ export function SkillsSection() {
             animate={{ opacity: selectedSkill ? 1 : 0, height: selectedSkill ? "auto" : 0 }}
             className="mono mt-6 overflow-hidden border-t border-line pt-0 text-xs text-muted"
           >
-            <p className="pt-4">
+            <p className="text-scrim pt-4">
               <span className="text-neon-cyan">{selectedSkill}</span>{" "}
               {matches.length > 0
                 ? `→ used in ${matches.join(", ")}`

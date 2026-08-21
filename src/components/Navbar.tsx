@@ -7,10 +7,17 @@ import { useActiveSection, useScrollProgress } from "@/lib/hooks";
 import { scrollToSection } from "@/lib/SmoothScroll";
 import { cn } from "@/lib/utils";
 import { profile, social } from "@/data/resume";
+import type { CameraModeState } from "@/hooks/useCameraMode";
+import { CameraModeMenu } from "./camera/CameraModeMenu";
 
 const NAV_IDS = SECTIONS.map((s) => s.id);
 
-export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
+interface NavbarProps {
+  onOpenPalette: () => void;
+  cameraMode: CameraModeState;
+}
+
+export function Navbar({ onOpenPalette, cameraMode }: NavbarProps) {
   const active = useActiveSection(NAV_IDS);
   const progress = useScrollProgress();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -90,12 +97,22 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
               </svg>
             </button>
 
+            {cameraMode.supported && (
+              <CameraModeMenu
+                enabled={cameraMode.enabled}
+                loading={cameraMode.loading}
+                status={cameraMode.status}
+                error={cameraMode.error}
+                onToggle={cameraMode.toggle}
+              />
+            )}
+
             <a
               href={social.resumePdf}
               download
               className="focus-ring hidden items-center rounded-full bg-neon-gradient bg-[length:200%_auto] px-3.5 py-1.5 text-xs font-semibold text-void hover:bg-[position:100%] md:flex"
             >
-              Résumé
+              Resume
             </a>
 
             {/* mobile menu toggle */}
@@ -161,7 +178,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
                   download
                   className="focus-ring block rounded-xl bg-neon-gradient bg-[length:200%_auto] px-4 py-3 text-center text-base font-semibold text-void"
                 >
-                  Download Résumé
+                  Resume
                 </a>
               </li>
             </motion.ul>

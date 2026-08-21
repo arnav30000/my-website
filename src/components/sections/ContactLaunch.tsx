@@ -74,14 +74,16 @@ export function ContactSection() {
                 Email Me
               </MagneticButton>
               <MagneticButton variant="outline" href={social.resumePdf} download>
-                Download Résumé
+                Resume
               </MagneticButton>
             </div>
           </div>
         </motion.div>
 
         <motion.div variants={revealItem} className="flex flex-col justify-center">
-          <p className="mono mb-3 text-xs text-muted">{"// or just talk to the terminal"}</p>
+          <p className="scrim-plate mono mb-3 inline-block text-xs text-muted">
+            {"// or just talk to the terminal"}
+          </p>
           <MiniTerminal />
         </motion.div>
       </div>

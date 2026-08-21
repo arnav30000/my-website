@@ -1,12 +1,10 @@
 /**
  * interests.ts — SINGLE SOURCE OF TRUTH for personal / creative content.
  *
- * The creative layer centres on ASTROPHOTOGRAPHY, with room for the other
- * interests Arnav has mentioned (wildlife, drone, basketball, travel). Copy
- * for categories without confirmed detail is intentionally neutral and
- * marked TODO — replace it with real notes and drop real images into
- * /public/photos (see public/photos/README.txt for filenames) so nothing on
- * the page reads as invented.
+ * The creative layer is one photography gallery — real shots Arnav has
+ * taken, mixed subjects rather than split into per-category sections —
+ * plus a small reel of real drone footage he's filmed and posted to
+ * YouTube.
  *
  * To update the site's personal content, edit ONLY this file.
  */
@@ -18,98 +16,71 @@ export interface CreativeIdentityCard {
   detail: string;
 }
 
-export interface PhotoPlaceholder {
+export interface Photo {
   id: string;
-  title: string; // TODO: replace with a real title (e.g. "Orion Nebula")
-  meta: string; // camera-style metadata placeholder — TODO: replace
-  /** Path inside /public once a real file is dropped in, e.g. "/photos/astrophotography-01.webp" */
-  src?: string;
+  title: string;
+  meta: string;
+  /** Path inside /public, e.g. "/photos/photography-01.webp" */
+  src: string;
 }
 
-export interface BeyondCodeCategory {
+export interface DroneVideo {
   id: string;
-  label: string;
-  blurb: string;
-  /** Filename prefix expected in /public/photos, e.g. "astrophotography" -> astrophotography-01.webp */
-  filePrefix: string;
-  photos: PhotoPlaceholder[];
+  title: string;
+  location: string;
+  youtubeId: string;
 }
 
 export const beyondCodeIntro =
-  "Engineering is how I build; the rest of this is how I recharge and keep an eye trained on detail. Four interests, one lens.";
+  "Engineering is how I build; photography is how I recharge and keep an eye trained on light, framing and detail.";
 
-const placeholderPhotos = (prefix: string, count: number): PhotoPlaceholder[] =>
-  Array.from({ length: count }, (_, i) => ({
-    id: `${prefix}-${String(i + 1).padStart(2, "0")}`,
-    title: "Untitled — TODO",
-    meta: "TODO • add camera/shot metadata",
-  }));
+export const photographyBlurb =
+  "A mix of what's caught my eye with a camera in hand: wildlife, coastline, and golden-hour light.";
 
-/**
- * Beyond Code — one entry per interest. Astrophotography carries a real
- * blurb from Arnav's notes; the rest are clearly TODO until he supplies
- * detail. Photos are empty-state placeholders until real files land in
- * /public/photos (see the README there for exact filenames).
- */
-export const beyondCodeCategories: BeyondCodeCategory[] = [
-  {
-    id: "astrophotography",
-    label: "Astrophotography",
-    blurb:
-      "Long nights, long exposures. I shoot the night sky — stacking frames, chasing focus, and learning the patience deep-sky work demands.",
-    filePrefix: "astrophotography",
-    photos: placeholderPhotos("astrophotography", 6),
-  },
-  {
-    id: "wildlife",
-    label: "Wildlife",
-    blurb: "Wildlife and nature photography. TODO: add a real note from Arnav.",
-    filePrefix: "wildlife",
-    photos: placeholderPhotos("wildlife", 3),
-  },
-  {
-    id: "drone",
-    label: "Drone",
-    blurb: "Aerial footage and drone flights. TODO: add a real note from Arnav.",
-    filePrefix: "drone",
-    photos: placeholderPhotos("drone", 3),
-  },
-  {
-    id: "basketball",
-    label: "Basketball",
-    blurb: "On the court. TODO: add a real note from Arnav.",
-    filePrefix: "basketball",
-    photos: placeholderPhotos("basketball", 3),
-  },
-  {
-    id: "travel",
-    label: "Travel",
-    blurb: "Travel through the lens. TODO: add a real note from Arnav.",
-    filePrefix: "travel",
-    photos: placeholderPhotos("travel", 3),
-  },
+/** Beyond Code — the one photography gallery. */
+export const photographyPhotos: Photo[] = [
+  { id: "photography-01", title: "Feeding time", meta: "Garden, midday light", src: "/photos/photography-01.webp" },
+  { id: "photography-02", title: "Song thrush", meta: "Garden, dappled shade", src: "/photos/photography-02.webp" },
+  { id: "photography-03", title: "Swan, golden hour", meta: "Backlit, still water", src: "/photos/photography-03.webp" },
+  { id: "photography-04", title: "Swan, backlit water", meta: "Low sun, textured surface", src: "/photos/photography-04.webp" },
+  { id: "photography-05", title: "Swan at dusk", meta: "Low-key light, still water", src: "/photos/photography-05.webp" },
+  { id: "photography-06", title: "Coastal cliffs", meta: "Hazy morning, wide view", src: "/photos/photography-06.webp" },
+  { id: "photography-07", title: "Coastal hills", meta: "Overcast, diffused sun", src: "/photos/photography-07.webp" },
+  { id: "photography-08", title: "River sunset", meta: "City skyline, bridge silhouette", src: "/photos/photography-08.jpeg" },
+  { id: "photography-09", title: "Portrait", meta: "Indoor, available light", src: "/photos/photography-09.jpeg" },
 ];
 
-/** Creative Identity Cards — astrophotography mapped to SWE-relevant qualities. */
+export const droneBlurb =
+  "A handful of cinematic drone flights, shot on a DJI Mini 4 Pro and edited into short reels.";
+
+/** Beyond Code — real drone footage, filmed and uploaded to YouTube. */
+export const droneVideos: DroneVideo[] = [
+  { id: "drone-iceland", title: "Icelandic Coast From Above", location: "Iceland", youtubeId: "c5pUG2Uk2zg" },
+  { id: "drone-como", title: "Lake Como From Above", location: "Italy", youtubeId: "-tBkb1yAtdg" },
+  { id: "drone-nepal", title: "Nepal From Above", location: "Nepal", youtubeId: "o3V887DGXX0" },
+  { id: "drone-cork", title: "Cork City From Above", location: "Ireland", youtubeId: "J6SlNqNdAW4" },
+];
+
+/** Creative Identity Cards — photography mapped to SWE-relevant qualities. */
 export const creativeIdentity: CreativeIdentityCard[] = [
   {
-    interest: "Astrophotography",
+    interest: "Photography",
     quality: "Visual taste & attention to detail",
-    detail: "Framing the cosmos sharpens the same eye that polishes a UI.",
+    detail: "Framing a shot sharpens the same eye that polishes a UI.",
   },
   {
-    interest: "Long-exposure night shoots",
+    interest: "Wildlife & landscape shooting",
     quality: "Patience & precision under constraints",
-    detail: "One clear window, narrow margins — get the capture right the first time.",
+    detail: "One good window of light, one shot to get it right.",
   },
   {
-    interest: "Frame stacking & processing",
+    interest: "Editing & post-processing",
     quality: "Iterative refinement",
-    detail: "Hundreds of frames aligned and averaged — debugging signal out of noise.",
+    detail: "Adjusting exposure, crop and color until the shot reads right.",
   },
   {
-    interest: "Stargazing & astronomy",
-    quality: "Systems thinking at scale",
-    detail: "Orbits, scale, and cause-and-effect — comfort reasoning about big systems.",
+    interest: "Composition & light",
+    quality: "Systems thinking",
+    detail: "Reading a scene for what will and won't work before pressing the shutter.",
   },
 ];

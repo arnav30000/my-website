@@ -18,6 +18,7 @@ interface ProjectFeatureProps {
   index: number;
   anchorId: string;
   onOpenArchitecture: (p: ProjectItem) => void;
+  onOpenScreenshots: (p: ProjectItem) => void;
 }
 
 /**
@@ -26,8 +27,15 @@ interface ProjectFeatureProps {
  * anchor is active (see lib/sections.ts + shapes/). Content is large,
  * asymmetric and progressively revealed rather than boxed into a card.
  */
-export function ProjectFeature({ project, index, anchorId, onOpenArchitecture }: ProjectFeatureProps) {
+export function ProjectFeature({
+  project,
+  index,
+  anchorId,
+  onOpenArchitecture,
+  onOpenScreenshots,
+}: ProjectFeatureProps) {
   const alignEnd = index % 2 === 1;
+  const hasScreenshots = (project.screenshots?.length ?? 0) > 0;
 
   return (
     <section
@@ -41,7 +49,7 @@ export function ProjectFeature({ project, index, anchorId, onOpenArchitecture }:
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: "-15% 0px -15% 0px" }}
-        className={cn("w-full max-w-2xl", alignEnd && "text-right")}
+        className={cn("scrim-plate w-full max-w-2xl", alignEnd && "text-right")}
       >
         <motion.div
           custom={0}
@@ -119,6 +127,18 @@ export function ProjectFeature({ project, index, anchorId, onOpenArchitecture }:
             />
             <span className="relative">Architecture View</span>
           </button>
+          {hasScreenshots && (
+            <button
+              onClick={() => onOpenScreenshots(project)}
+              className="focus-ring group relative overflow-hidden rounded-lg border border-neon-blue/40 px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-neon-cyan/70"
+            >
+              <span
+                className="absolute inset-y-0 left-0 w-0 bg-neon-cyan/10 transition-[width] duration-300 group-hover:w-full"
+                aria-hidden
+              />
+              <span className="relative">Screenshots</span>
+            </button>
+          )}
           {project.links.repo && (
             <a
               href={project.links.repo}

@@ -16,10 +16,12 @@ import {
   type DeviceTier,
 } from "@/lib/performance";
 import type { SceneState } from "@/lib/sections";
+import { usePreSkillsScrub } from "@/hooks/usePreSkillsScrub";
 
 interface DigitalGenomeSceneProps {
   sceneState: SceneState;
   reducedMotion: boolean;
+  ready: boolean;
 }
 
 const pipelinePath = (t: number): [number, number, number] => [-7 + t * 14, 0, 0];
@@ -32,7 +34,7 @@ const pipelinePath = (t: number): [number, number, number] => [-7 + t * 14, 0, 0
  * packets, and bloom) live here so ParticleField itself stays focused on
  * the core morph.
  */
-export function DigitalGenomeScene({ sceneState, reducedMotion }: DigitalGenomeSceneProps) {
+export function DigitalGenomeScene({ sceneState, reducedMotion, ready }: DigitalGenomeSceneProps) {
   const [paused, setPaused] = useState(false);
   const tier = useMemo<DeviceTier>(() => detectDeviceTier(), []);
   const count = useMemo(() => particleCountForTier(tier), [tier]);
@@ -40,6 +42,7 @@ export function DigitalGenomeScene({ sceneState, reducedMotion }: DigitalGenomeS
   const shapeSet = useMemo(() => buildShapeSet(count, skillCategories.length), [count]);
   const intensity = tier === "mobile" ? 0.5 : 1;
   const bloomEnabled = tier === "desktop" && !reducedMotion;
+  const preSkillsProgressRef = usePreSkillsScrub(ready && !reducedMotion);
 
   useEffect(() => {
     const onVisibility = () => setPaused(document.hidden);
@@ -62,8 +65,13 @@ export function DigitalGenomeScene({ sceneState, reducedMotion }: DigitalGenomeS
           count={count}
           reducedMotion={reducedMotion}
           intensity={intensity}
+          preSkillsProgressRef={preSkillsProgressRef}
         />
-        <DNAGlow sceneState={sceneState} reducedMotion={reducedMotion} />
+        <DNAGlow
+          sceneState={sceneState}
+          reducedMotion={reducedMotion}
+          preSkillsProgressRef={preSkillsProgressRef}
+        />
         <ScanPlane visible={sceneState === "project-species"} reducedMotion={reducedMotion} />
         <ScanPlane
           visible={sceneState === "identity"}

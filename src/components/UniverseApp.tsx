@@ -10,6 +10,8 @@ import { ActionRail } from "./ActionRail";
 import { AmbientBackground } from "./AmbientBackground";
 import { Footer } from "./Footer";
 import { CustomCursor } from "./ui/CustomCursor";
+import { CameraMode } from "./camera/CameraMode";
+import { useCameraMode } from "@/hooks/useCameraMode";
 
 import { HeroSection } from "./sections/HeroSection";
 import { AboutSection } from "./sections/AboutSection";
@@ -37,6 +39,7 @@ const SceneController = dynamic(
 export function UniverseApp() {
   const [ready, setReady] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const cameraMode = useCameraMode();
 
   const togglePalette = useCallback(() => setPaletteOpen((v) => !v), []);
 
@@ -63,8 +66,9 @@ export function UniverseApp() {
 
       <LoadingScreen onDone={() => setReady(true)} />
       <CustomCursor />
+      <CameraMode {...cameraMode} />
       <SmoothScroll>
-        <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+        <Navbar onOpenPalette={() => setPaletteOpen(true)} cameraMode={cameraMode} />
         <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
         <ActionRail />
 

@@ -65,7 +65,7 @@ export function AboutSection() {
       </div>
 
       {/* Relevant modules ribbon */}
-      <motion.div variants={revealItem} className="mt-6 flex flex-wrap gap-2">
+      <motion.div variants={revealItem} className="scrim-plate mt-6 flex flex-wrap gap-2">
         {education.modules.map((m) => (
           <span key={m} className="pill text-muted">
             {m}

@@ -12,6 +12,7 @@ export type SceneState =
   | "about"
   | "skills"
   | "project-species"
+  | "project-truck"
   | "project-lastingwords"
   | "project-game"
   | "proof"
@@ -37,7 +38,14 @@ export const SECTIONS: SectionDef[] = [
   { id: "hero", label: "Home", scene: "hero", inNav: false, path: "both" },
   { id: "about", label: "About", scene: "about", inNav: true, path: "professional" },
   { id: "skills", label: "Skills", scene: "skills", inNav: true, path: "professional" },
-  { id: "projects", label: "Projects", scene: "project-species", inNav: true, path: "professional" },
+  { id: "projects", label: "Projects", scene: "project-truck", inNav: true, path: "professional" },
+  {
+    id: "project-eldtcertify",
+    label: "ELDTCertify",
+    scene: "project-truck",
+    inNav: false,
+    path: "professional",
+  },
   {
     id: "project-species",
     label: "Species Identifier",

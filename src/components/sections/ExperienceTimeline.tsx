@@ -18,7 +18,7 @@ export function ExperienceSection() {
           A short, <span className="text-gradient">honest</span> data stream
         </>
       }
-      subtitle="Two software engineering internships — edtech/embedded ML and production frontend."
+      subtitle="Two software engineering internships: edtech/embedded ML and production frontend."
     >
       <div className="relative ml-2 sm:ml-4">
         {/* the stream line */}
@@ -37,11 +37,24 @@ export function ExperienceSection() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-bold">{item.role}</h3>
                   <span className="mono text-xs text-neon-cyan">
-                    {item.start} — {item.end}
+                    {item.start} – {item.end}
                   </span>
                 </div>
                 <p className="mt-0.5 text-sm text-neon-blue">
                   {item.company} · {item.location}
+                  {item.link && (
+                    <>
+                      {" · "}
+                      <a
+                        href={item.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="focus-ring underline decoration-neon-cyan/40 underline-offset-2 hover:text-neon-cyan"
+                      >
+                        Live site ↗
+                      </a>
+                    </>
+                  )}
                 </p>
 
                 <ul className="mt-4 space-y-2">

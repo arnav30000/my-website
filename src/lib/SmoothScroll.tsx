@@ -29,6 +29,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     const tickerFn = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
+    window.__lenis = lenis;
 
     // Bridge for anchor navigation from nav / palette / terminal.
     const scrollToId = (e: Event) => {
@@ -42,6 +43,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       gsap.ticker.remove(tickerFn);
       window.removeEventListener("app:scroll-to", scrollToId as EventListener);
       window.__lenisActive = false;
+      window.__lenis = undefined;
       lenis.destroy();
     };
   }, [reduced]);
@@ -60,4 +62,21 @@ export function scrollToSection(id: string) {
   }
   // Update the hash without jumping, for shareable deep links.
   history.replaceState(null, "", `#${id}`);
+}
+
+/**
+ * Nudges the scroll position by a raw pixel delta with no animation of its
+ * own — meant to be called many times a second with small deltas (e.g. once
+ * per tracked hand frame in Camera Mode) so the caller's own per-frame
+ * cadence *is* the smoothing. A negative delta scrolls up, positive scrolls
+ * down. Goes through Lenis when active so it stays in sync with everything
+ * else Lenis owns, falling back to native scrolling otherwise.
+ */
+export function scrollByPixels(deltaPixels: number) {
+  const lenis = window.__lenis;
+  if (window.__lenisActive && lenis) {
+    lenis.scrollTo(lenis.animatedScroll + deltaPixels, { immediate: true });
+  } else {
+    window.scrollBy({ top: deltaPixels });
+  }
 }

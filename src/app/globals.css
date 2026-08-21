@@ -4,15 +4,24 @@
 
 :root {
   --bg: #03050a;
+
+  /* Dark backing plate behind text that floats directly over the particle
+     scene (Hero copy, project features, skill labels, etc — see
+     .scrim-plate below) — a soft dark vignette that dims the particles/
+     connecting lines right behind the text without hiding them, so the
+     scene still reads as background rather than competing with the copy. */
+  --scrim-plate: rgba(3, 5, 10, 0.68);
+  --scrim-plate-blur: 14px;
 }
 
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* No native `scroll-behavior: smooth` here on purpose — Lenis is the only
+   smooth-scroll engine. Running both fights over scroll position (most
+   visibly on an initial load that lands on a #hash mid-page) and can leave
+   ScrollTrigger-driven state out of sync with what's on screen. */
 
 html.lenis,
 html.lenis body {
@@ -54,9 +63,17 @@ body {
 }
 
 @layer components {
-  /* Frosted glass panel */
+  /* Frosted glass panel. Real dark base (not just a faint white tint) so
+     cards hold up against unusually bright/dense clusters in the particle
+     scene — a pure ~3% white overlay wasn't enough contrast there. Popovers
+     (CameraModeMenu, CommandPalette, mobile nav sheet) reuse this same
+     class, and text bleeding through from whatever's directly behind them
+     (e.g. Hero's floating annotations) needs more suppression than an
+     inline decorative card does — bumped again after 0.45 still let bright
+     text-shaped detail show through a dropdown. */
   .glass {
-    @apply border border-line bg-white/[0.03] backdrop-blur-xl;
+    @apply border border-line backdrop-blur-xl;
+    background-color: rgba(3, 5, 10, 0.62);
     background-image: linear-gradient(
       to bottom right,
       rgba(255, 255, 255, 0.05),
@@ -92,10 +109,19 @@ body {
     opacity: 0.7;
   }
 
+  /* Gradient headline text. `text-shadow` (used by `.text-scrim` on ancestor
+     headings) paints *over* background-clip:text fills in Chromium rather
+     than behind them, turning gradient text solid black wherever it's
+     inherited — `filter: drop-shadow` operates on the composited glyph
+     alpha instead, so it stays behind the fill and keeps the scrim's
+     legibility over the particle scene without the blackout. */
   .text-gradient {
     @apply bg-neon-gradient bg-clip-text text-transparent;
     background-size: 200% auto;
     animation: border-flow 8s ease infinite;
+    text-shadow: none;
+    filter: drop-shadow(0 0 3px rgba(3, 5, 10, 0.9)) drop-shadow(0 2px 14px rgba(3, 5, 10, 0.9))
+      drop-shadow(0 1px 3px rgba(3, 5, 10, 1));
   }
 
   .pill {
@@ -119,6 +145,35 @@ body {
       0 0 10px rgba(3, 5, 10, 0.95),
       0 2px 26px rgba(3, 5, 10, 0.95),
       0 1px 3px rgba(3, 5, 10, 1);
+  }
+
+  /* Backing plate for text blocks that float directly over the particle
+     scene with no card of their own (Hero copy, project features, skill
+     labels, capability strips). A soft-edged dark vignette that mutes the
+     particles/connecting lines right behind the text — strong enough to
+     read clearly, faded enough at the edges that the scene still reads as
+     background rather than a hard-edged card. */
+  .scrim-plate {
+    position: relative;
+    isolation: isolate;
+  }
+  .scrim-plate::before {
+    content: "";
+    position: absolute;
+    /* Generously oversized relative to the content so the mask below has
+       real room to fade all the way to transparent before it hits this
+       box's own (hard) edge — a tight inset was clipping the fade and
+       reading as a visible rectangle instead of a soft glow. */
+    inset: -2.75rem -3rem;
+    z-index: -1;
+    border-radius: 2rem;
+    background: var(--scrim-plate);
+    backdrop-filter: blur(var(--scrim-plate-blur));
+    -webkit-backdrop-filter: blur(var(--scrim-plate-blur));
+    /* Centered (not edge-anchored) so it works for both left- and
+       right-aligned content blocks — ProjectFeature alternates alignment. */
+    mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 42%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, black 42%, transparent 100%);
   }
 }
 
@@ -225,4 +280,62 @@ body {
   width: 54px;
   height: 54px;
   opacity: 0.6;
+}
+
+/* Camera Mode hand cursor — position/opacity driven directly via JS each
+   frame (see useHandTracking), kept out of React state for perf. */
+.hand-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-9999px, -9999px);
+  will-change: transform;
+}
+.hand-cursor__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(47, 216, 240, 0.65);
+  box-shadow: 0 0 18px rgba(47, 216, 240, 0.25);
+  transition: width 0.15s ease, height 0.15s ease, margin 0.15s ease, border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+.hand-cursor__dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 999px;
+  background: #2fd8f0;
+  box-shadow: 0 0 8px rgba(47, 216, 240, 0.8);
+}
+.hand-cursor--fist .hand-cursor__ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-color: rgba(139, 107, 255, 0.9);
+  background: rgba(139, 107, 255, 0.15);
+}
+.hand-cursor--fist .hand-cursor__dot {
+  background: #8b6bff;
+  box-shadow: 0 0 10px rgba(139, 107, 255, 0.9);
+}
+
+/* Camera Mode hover forgiveness — shown on whatever interactive element the
+   hand cursor currently is (or is close enough to be) targeting, so it's
+   clear what a fist would click before it happens. */
+.hand-hover-target {
+  outline: 2px solid rgba(47, 216, 240, 0.85) !important;
+  outline-offset: 3px !important;
+  border-radius: 8px;
+  transition: outline-color 0.15s ease;
 }

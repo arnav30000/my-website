@@ -1,17 +1,27 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useIsMobile, usePrefersReducedMotion } from "@/lib/hooks";
+import { cn } from "@/lib/utils";
 
 /**
  * Subtle two-part custom cursor (dot + trailing ring). Desktop only and never
- * when reduced-motion is set. Grows over interactive elements.
+ * when reduced-motion is set. Grows over interactive elements. Also hides
+ * itself whenever Camera Mode is driving the page, so its hand cursor is the
+ * only pointer on screen.
  */
 export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const reduced = usePrefersReducedMotion();
+  const [cameraModeActive, setCameraModeActive] = useState(false);
+
+  useEffect(() => {
+    const onCameraMode = (e: Event) => setCameraModeActive((e as CustomEvent<boolean>).detail);
+    window.addEventListener("app:camera-mode", onCameraMode);
+    return () => window.removeEventListener("app:camera-mode", onCameraMode);
+  }, []);
 
   useEffect(() => {
     if (isMobile || reduced) return;
@@ -61,8 +71,16 @@ export function CustomCursor() {
 
   return (
     <>
-      <div ref={ringRef} className="cursor-ring hidden lg:block" aria-hidden />
-      <div ref={dotRef} className="cursor-dot hidden lg:block" aria-hidden />
+      <div
+        ref={ringRef}
+        className={cn("cursor-ring hidden lg:block", cameraModeActive && "opacity-0")}
+        aria-hidden
+      />
+      <div
+        ref={dotRef}
+        className={cn("cursor-dot hidden lg:block", cameraModeActive && "opacity-0")}
+        aria-hidden
+      />
     </>
   );
 }

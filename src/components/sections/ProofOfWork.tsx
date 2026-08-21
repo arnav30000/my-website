@@ -22,13 +22,13 @@ export function ProofSection() {
   return (
     <AnimatedSection
       id="proof"
-      eyebrow="Proof, Not Just Claims"
+      eyebrow="What I've Shipped"
       title={
         <>
           Evidence I can <span className="text-gradient">ship software</span>
         </>
       }
-      subtitle="Less manifesto, more receipts: what was built, what problem it solved, and the tools used."
+      subtitle="What I built, the problem it solved, and the tools I used."
     >
       {/* capability strip */}
       <motion.div variants={revealItem} className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -78,7 +78,7 @@ export function ProofSection() {
         ))}
       </div>
 
-      <motion.p variants={revealItem} className="mono mt-6 text-xs text-muted">
+      <motion.p variants={revealItem} className="scrim-plate mono mt-6 inline-block text-xs text-muted">
         Stack in rotation: {resumeIntelligence.toolsUsed.join(" · ")}
       </motion.p>
     </AnimatedSection>

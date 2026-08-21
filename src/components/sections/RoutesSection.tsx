@@ -16,14 +16,15 @@ const PATHS = {
   },
   creative: {
     label: "Creative Path",
-    blurb: "Beyond Code → Astrophotography → Contact",
-    ids: ["beyond", "beyond-astrophotography", "contact"],
+    blurb: "Beyond Code → Photography → Drone Footage → Contact",
+    ids: ["beyond", "beyond-photography", "beyond-drone", "contact"],
     accent: "#8B6BFF",
   },
 } as const;
 
 const EXTRA_LABELS: Record<string, string> = {
-  "beyond-astrophotography": "Astrophotography",
+  "beyond-photography": "Photography",
+  "beyond-drone": "Drone Footage",
 };
 
 const labelFor = (id: string) =>
@@ -48,10 +49,10 @@ export function RoutesSection() {
           Two ways to <span className="text-gradient">explore</span>
         </>
       }
-      subtitle="Recruiters can take the professional route; everyone else can follow the creative one. Both branch from the same genome."
+      subtitle="Hiring? Take the professional route. Curious about the rest of me? Take the creative one."
       className="py-20"
     >
-      <motion.div variants={revealItem} className="mb-8 flex flex-wrap gap-3">
+      <motion.div variants={revealItem} className="scrim-plate mb-8 flex flex-wrap gap-3">
         {(Object.keys(PATHS) as Array<keyof typeof PATHS>).map((key) => (
           <button
             key={key}

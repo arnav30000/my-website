@@ -5,11 +5,13 @@ import { motion } from "framer-motion";
 import { revealItem } from "@/components/ui/AnimatedSection";
 import { ProjectFeature } from "./ProjectFeature";
 import { ProjectArchitectureModal } from "./ProjectArchitectureModal";
+import { ProjectScreenshotsModal } from "./ProjectScreenshotsModal";
 import { projects, type ProjectItem } from "@/data/resume";
 
 /** Each project owns a scene anchor (see lib/sections.ts) so the central
  * particle field morphs into a shape representing that specific system. */
 const PROJECT_ANCHORS: Record<string, string> = {
+  eldtcertify: "project-eldtcertify",
   "species-identifier": "project-species",
   lastingwords: "project-lastingwords",
   "topdown-shooter": "project-game",
@@ -17,6 +19,7 @@ const PROJECT_ANCHORS: Record<string, string> = {
 
 export function ProjectsSection() {
   const [active, setActive] = useState<ProjectItem | null>(null);
+  const [activeGallery, setActiveGallery] = useState<ProjectItem | null>(null);
 
   return (
     <>
@@ -31,7 +34,7 @@ export function ProjectsSection() {
             Systems Built
           </motion.p>
           <h2 className="text-3xl font-bold leading-tight sm:text-5xl">
-            Three systems, <span className="text-gradient">built end to end</span>
+            Four systems, <span className="text-gradient">built end to end</span>
           </h2>
           <p className="mt-4 text-base text-muted sm:text-lg">
             Each one takes over the scene as it scrolls into view. Open Architecture View for the data flow.
@@ -46,10 +49,12 @@ export function ProjectsSection() {
           index={i}
           anchorId={PROJECT_ANCHORS[p.id] ?? "projects"}
           onOpenArchitecture={setActive}
+          onOpenScreenshots={setActiveGallery}
         />
       ))}
 
       <ProjectArchitectureModal project={active} onClose={() => setActive(null)} />
+      <ProjectScreenshotsModal project={activeGallery} onClose={() => setActiveGallery(null)} />
     </>
   );
 }

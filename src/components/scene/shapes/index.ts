@@ -2,7 +2,10 @@ import type { SceneState } from "@/lib/sections";
 import { cloudPositions } from "./cloud";
 import { dnaPositions } from "./dna";
 import { networkPositions } from "./network";
+import { heroColumnPositions } from "./heroColumn";
+import { dnaLoosenPositions } from "./dnaLoosen";
 import { speciesPositions } from "./species";
+import { roadTruckPositions } from "./roadTruck";
 import { lastingwordsPipelinePositions } from "./lastingwordsPipeline";
 import { tacticalGridPositions } from "./tacticalGrid";
 import { timelinePositions } from "./timeline";
@@ -15,6 +18,16 @@ export interface ShapeSet {
   positions: Record<SceneState, Float32Array>;
   dnaRungPairs: [number, number][];
   networkHubPairs: [number, number][];
+  /**
+   * Pre-Skills-only keyframes (not full section scene states — just
+   * intermediate shapes the hero->Skills scrub sequence blends through).
+   * Kept separate from `positions` so the SceneState union and every
+   * existing discrete-state consumer stay untouched.
+   */
+  preSkills: {
+    heroColumn: Float32Array;
+    dnaLoosen: Float32Array;
+  };
 }
 
 /**
@@ -34,6 +47,7 @@ export function buildShapeSet(count: number, skillCategoryCount: number): ShapeS
     about: dnaSeparated.positions,
     skills: network.positions,
     "project-species": speciesPositions(count),
+    "project-truck": roadTruckPositions(count),
     "project-lastingwords": lastingwordsPipelinePositions(count),
     "project-game": tacticalGridPositions(count),
     proof: network.positions,
@@ -49,5 +63,9 @@ export function buildShapeSet(count: number, skillCategoryCount: number): ShapeS
     positions,
     dnaRungPairs: dna.rungPairs,
     networkHubPairs: network.hubPairs,
+    preSkills: {
+      heroColumn: heroColumnPositions(count),
+      dnaLoosen: dnaLoosenPositions(count),
+    },
   };
 }
