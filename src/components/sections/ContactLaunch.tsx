@@ -31,7 +31,6 @@ export function ContactSection() {
   return (
     <AnimatedSection
       id="contact"
-      eyebrow="Launch Sequence"
       title={
         <>
           Let&apos;s build <span className="text-gradient">something people remember</span>

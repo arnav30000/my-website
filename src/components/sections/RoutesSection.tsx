@@ -43,7 +43,6 @@ export function RoutesSection() {
   return (
     <AnimatedSection
       id="paths"
-      eyebrow="Choose Your Route"
       title={
         <>
           Two ways to <span className="text-gradient">explore</span>

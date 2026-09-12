@@ -24,7 +24,6 @@ export function ResumeSection() {
   return (
     <AnimatedSection
       id="intelligence"
-      eyebrow="Recruiter Snapshot"
       title={
         <>
           The resume, <span className="text-gradient">parsed</span>
