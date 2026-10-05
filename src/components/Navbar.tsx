@@ -41,7 +41,7 @@ export function Navbar({ onOpenPalette, cameraMode }: NavbarProps) {
       <header className="fixed inset-x-0 top-0 z-40 flex justify-center px-4 pt-3">
         <nav
           className={cn(
-            "flex w-full max-w-4xl items-center justify-between rounded-full border backdrop-blur-2xl transition-[padding,background-color,border-color] duration-300",
+            "flex w-full max-w-6xl items-center justify-between rounded-full border backdrop-blur-2xl transition-[padding,background-color,border-color] duration-300",
             scrolled
               ? "border-white/[0.08] bg-void/70 px-4 py-2"
               : "border-white/[0.05] bg-white/[0.015] px-5 py-2.5"
@@ -55,7 +55,7 @@ export function Navbar({ onOpenPalette, cameraMode }: NavbarProps) {
             <span className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-neon-gradient bg-[length:200%_auto] text-void animate-border-flow">
               <span className="mono text-xs font-bold">AB</span>
             </span>
-            <span className="hidden text-sm font-semibold sm:block">{profile.name}</span>
+            <span className="hidden text-sm font-semibold sm:block lg:hidden xl:block">{profile.name}</span>
           </button>
 
           {/* desktop links */}

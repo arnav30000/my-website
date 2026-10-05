@@ -1,0 +1,239 @@
+.challenge {
+  --cipher-accent: #a3ff5f;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: start;
+  padding: clamp(4rem, 9vw, 8rem) 0;
+  color: #eef5ec;
+}
+
+.lesson { min-width: 0; }
+
+.heading {
+  margin: 0;
+  font-size: clamp(2.75rem, 4.5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+}
+
+.intro {
+  margin: 1.5rem 0 0;
+  color: #a4b3a5;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.instructions {
+  margin-top: 2.75rem;
+  max-width: 22rem;
+  color: #a4b3a5;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.instructions p { margin: 0; }
+.instructions strong { color: #e3ece0; font-weight: 500; }
+
+.instructions .key {
+  margin-bottom: 0.75rem;
+  color: #eef5ec;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+
+.key strong { color: var(--cipher-accent); }
+
+.example {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.4rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 1.2rem;
+  color: #e3ece0;
+}
+
+.example span { display: flex; align-items: center; gap: 0.85rem; }
+.example i { color: var(--cipher-accent); font-style: normal; }
+
+.puzzle {
+  min-width: 0;
+  padding-top: 0.5rem;
+}
+
+.messageLabel {
+  margin: 0 0 1.5rem;
+  color: #a4b3a5;
+  font-size: 0.875rem;
+}
+
+.ciphertext {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  color: #e3ffcd;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(2.1rem, 4.2vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.065em;
+  text-shadow: 0 0 40px rgb(163 255 95 / 12%);
+  transition: color 350ms ease, text-shadow 350ms ease;
+}
+
+.challenge[data-solved="true"] .ciphertext {
+  color: var(--cipher-accent);
+  text-shadow: 0 0 30px rgb(163 255 95 / 24%);
+}
+
+.challenge[data-solved="true"] .cipherWord { animation: revealMessage 450ms ease both; }
+.challenge[data-solved="true"] .cipherWord:nth-child(2) { animation-delay: 90ms; }
+
+.form { margin-top: 2.75rem; }
+
+.answerLabel {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: #a4b3a5;
+  font-size: 0.875rem;
+}
+
+.answerRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.75rem;
+  border-bottom: 1px solid #435044;
+  transition: border-color 180ms ease;
+}
+
+.answerRow:focus-within { border-color: var(--cipher-accent); }
+.answerRow[data-invalid="true"] { border-color: #ffad93; }
+
+.answerRow input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #eef5ec;
+  caret-color: var(--cipher-accent);
+  font-size: 1rem;
+  line-height: 1.5;
+  outline: none;
+}
+
+.answerRow input::placeholder { color: #819283; opacity: 1; }
+
+.checkButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.15rem 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--cipher-accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.checkButton > span:last-child { font-size: 1.4rem; transition: transform 180ms ease; }
+.checkButton:hover > span:last-child { transform: translate(2px, -2px); }
+
+.feedback {
+  min-height: 3.8rem;
+  padding-top: 1rem;
+  color: #ffad93;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.feedback p { margin: 0; }
+.feedback[data-result="correct"] { color: var(--cipher-accent); }
+
+.success { display: flex; align-items: center; gap: 0.75rem; }
+
+.checkmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  flex-shrink: 0;
+  border: 1px solid rgb(163 255 95 / 45%);
+  border-radius: 50%;
+  animation: arrive 300ms ease both;
+}
+
+.secondaryActions { display: flex; }
+
+.textButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #a4b3a5;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.textButton:hover { color: #eef5ec; }
+.textButton span { color: var(--cipher-accent); font-size: 1.1rem; }
+.checkButton:focus-visible, .textButton:focus-visible { outline: 2px solid var(--cipher-accent); outline-offset: 5px; }
+
+.hint {
+  max-width: 24rem;
+  margin: 0.6rem 0 0;
+  color: #a4b3a5;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes revealMessage {
+  from { opacity: 0; transform: translateY(0.15em); letter-spacing: 0.12em; }
+  to { opacity: 1; transform: translateY(0); letter-spacing: 0.065em; }
+}
+
+.challenge[data-reduced-motion="true"] *,
+.challenge[data-reduced-motion="true"] *::before,
+.challenge[data-reduced-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (max-width: 767px) {
+  .challenge { grid-template-columns: 1fr; gap: 3rem; }
+  .heading { font-size: clamp(2.75rem, 10vw, 4rem); }
+  .instructions { max-width: 28rem; margin-top: 2rem; }
+  .puzzle { padding-top: 2rem; border-top: 1px solid #26372a; }
+  .ciphertext { font-size: clamp(2.2rem, 8.7vw, 3.5rem); }
+  .form { margin-top: 2rem; }
+}
+
+@media (max-width: 380px) {
+  .answerRow { gap: 0.5rem; }
+  .checkButton { gap: 0.4rem; font-size: 0.75rem; }
+  .answerRow input { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .challenge *, .challenge *::before, .challenge *::after { animation: none !important; transition: none !important; }
+}

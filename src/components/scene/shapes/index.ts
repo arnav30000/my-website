@@ -13,6 +13,7 @@ import { routesPositions } from "./routes";
 import { beyondPositions } from "./beyond";
 import { textPositions } from "./text";
 import { corePositions } from "./core";
+import { codeWallPositions } from "./codeWall";
 
 export interface ShapeSet {
   positions: Record<SceneState, Float32Array>;
@@ -50,6 +51,7 @@ export function buildShapeSet(count: number, skillCategoryCount: number): ShapeS
     "project-truck": roadTruckPositions(count),
     "project-lastingwords": lastingwordsPipelinePositions(count),
     "project-game": tacticalGridPositions(count),
+    hackathons: codeWallPositions(count),
     proof: network.positions,
     experience: timelinePositions(count),
     resume: corePositions(count, 2.6),

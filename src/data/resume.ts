@@ -78,6 +78,71 @@ export interface EducationItem {
   modules: string[];
 }
 
+export interface CompetitionItem {
+  id: string;
+  name: string;
+  year: string;
+  type: string;
+  team?: string;
+  rank: string;
+  rankSuffix?: string;
+  result: string;
+  context: string;
+  score?: string;
+  description: string;
+  skills: string[];
+  accent: string;
+}
+
+/** Resume competition results, plus the picoCTF result supplied by Arnav. */
+export const competitions: CompetitionItem[] = [
+  {
+    id: "picoctf",
+    name: "picoCTF",
+    year: "2026",
+    type: "Capture the flag",
+    rank: "81",
+    rankSuffix: "st",
+    result: "Globally",
+    context: "Out of 8,700+ teams",
+    score: "14,000 / 14,500 points",
+    description:
+      "Tackled a diverse range of challenges that called for creative thinking and adapting quickly under pressure.",
+    skills: ["Creative thinking", "Adaptability", "Problem-solving"],
+    accent: "#A3FF5F",
+  },
+  {
+    id: "null-origin",
+    name: "Null Origin CTF",
+    year: "2026",
+    type: "Capture the flag",
+    team: "ByteMe",
+    rank: "21",
+    rankSuffix: "st",
+    result: "Overall",
+    context: "Out of 1,500+ teams",
+    description:
+      "Solved challenges across web, reverse engineering, pwn, cryptography and forensics through systematic problem-solving.",
+    skills: ["Web", "Reverse engineering", "Pwn", "Cryptography", "Forensics"],
+    accent: "#6EE7A8",
+  },
+  {
+    id: "zerodays",
+    name: "ZeroDays CTF",
+    year: "2026",
+    type: "Capture the flag",
+    team: "GitHappens",
+    rank: "6",
+    rankSuffix: "th",
+    result: "Open category",
+    context: "17th overall",
+    description:
+      "Investigated unfamiliar systems through testing, debugging and root-cause analysis.",
+    skills: ["Testing", "Debugging", "Root-cause analysis"],
+    accent: "#2FD8F0",
+  },
+];
+
 export const profile = {
   name: "Arnav Bhushan",
   // Student-first identity (per request) — experience still lives in the timeline.

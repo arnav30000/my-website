@@ -1,0 +1,83 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  background: #020805;
+  color: #f1f4ef;
+}
+
+.rainStage { position: relative; }
+.content { position: relative; z-index: 1; max-width: 1152px; margin: 0 auto; padding: 0 32px; }
+.intro { position: relative; display: grid; min-height: min(880px, 100svh); align-items: center; padding: 120px 0 100px; text-align: center; }
+.intro::before { content: ""; position: absolute; pointer-events: none; z-index: -1; inset: 10% -32px; background: radial-gradient(ellipse, rgba(2, 8, 5, .91) 15%, rgba(2, 8, 5, .64) 42%, transparent 73%); }
+.eyebrow { margin-bottom: 26px; font-family: var(--font-mono), monospace; color: #a3b99b; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+.title { font-size: clamp(72px, 9.5vw, 136px); line-height: .98; letter-spacing: -.065em; font-weight: 600; }
+.title span { color: #a3ff5f; }
+.introText { margin: 32px auto 0; max-width: 540px; font-size: 17px; line-height: 1.7; color: #b2bdb4; text-wrap: pretty; }
+.exploreLink { display: inline-flex; align-items: center; gap: 18px; margin-top: 40px; padding: 8px 2px; font-size: 12px; color: #d0d8cd; transition: color .2s; }
+.exploreLink:hover { color: #a3ff5f; }
+.exploreLink span { font-size: 18px; color: #a3ff5f; }
+.motionControl { position: absolute; top: 36px; right: 0; display: flex; align-items: center; gap: 8px; padding: 9px 0 9px 12px; color: #a0ac9e; font-family: var(--font-mono), monospace; font-size: 10px; }
+.motionControl[hidden] { display: none; }
+.motionControl:hover { color: #f1f4ef; }
+.motionControl:focus-visible, .exploreLink:focus-visible { outline: 2px solid #a3ff5f; outline-offset: 6px; border-radius: 2px; }
+
+.experience { position: relative; scroll-margin-top: 80px; padding-bottom: 8px; }
+.experience::before { position: absolute; content: ""; inset: -50px -32px; z-index: -1; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(2, 8, 5, .84) 8%, rgba(2, 8, 5, .84) 92%, transparent); mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
+.experienceHeader { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-bottom: 30px; }
+.experienceHeader h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 500; letter-spacing: -.04em; }
+.experienceHeader > span { color: #8b9d8e; font-family: var(--font-mono), monospace; font-size: 11px; }
+.competition { display: grid; grid-template-columns: 54px minmax(0, 1fr) 230px; gap: 24px; align-items: center; padding: 44px 0 48px; border-top: 1px solid rgba(166, 214, 145, .22); }
+.competition:last-child { border-bottom: 1px solid rgba(166, 214, 145, .22); }
+.competitionIndex { align-self: start; margin-top: 5px; font-family: var(--font-mono), monospace; font-size: 11px; color: #638358; }
+.team { display: flex; gap: 12px; color: #a8ba9d; font-family: var(--font-mono), monospace; font-size: 11px; }
+.team > span { color: #527344; }
+.competitionCopy h4 { margin-top: 12px; font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -.04em; line-height: 1.14; font-weight: 500; }
+.competitionFullName { margin-top: 9px; color: #a8ba9d; font-size: 12px; }
+.description { margin-top: 16px; max-width: 510px; font-size: 14px; line-height: 1.8; color: #a9b5aa; }
+.skills { margin-top: 19px; color: #75966a; font-family: var(--font-mono), monospace; font-size: 10px; line-height: 1.9; }
+.competitionResult { text-align: right; }
+.rank { font-size: clamp(72px, 8vw, 108px); letter-spacing: -.07em; line-height: 1; font-weight: 400; color: #a3ff5f; }
+.rank > span { display: inline-block; margin-left: 7px; padding-top: 10px; font-size: .28em; letter-spacing: -.03em; vertical-align: top; }
+.rankLabel { margin-top: 15px; font-size: 14px; color: #e1e9dc; }
+.rankContext { margin-top: 7px; font-size: 12px; color: #91a28a; }
+.rankScore { margin-top: 12px; font-family: var(--font-mono), monospace; font-size: 11px; line-height: 1.7; color: #c4e7b2; }
+.algorithmMark { display: block; font-size: 66px; line-height: 1; font-family: var(--font-mono), monospace; color: #a3ff5f; letter-spacing: -.14em; }
+.challengeWrap { position: relative; padding: 0; }
+.challengeWrap::before { content: ""; position: absolute; z-index: -1; pointer-events: none; inset: 0 -32px; background: radial-gradient(ellipse, rgba(2, 8, 5, .97) 30%, rgba(2, 8, 5, .8) 60%, transparent 79%); }
+
+@media (max-width: 767px) {
+  .content { padding: 0 24px; }
+  .intro { min-height: 760px; min-height: min(790px, 100svh); padding: 118px 0 100px; }
+  .title { font-size: clamp(62px, 13vw, 92px); }
+  .introText { font-size: 15px; max-width: 390px; margin-top: 27px; }
+  .eyebrow { font-size: 9px; letter-spacing: .1em; }
+  .motionControl { top: 20px; }
+  .experienceHeader { flex-direction: column; gap: 9px; padding-bottom: 24px; }
+  .experienceHeader > span { font-size: 10px; }
+  .competition { grid-template-columns: minmax(0, 1fr) 100px; gap: 20px; padding: 30px 0 34px; }
+  .competitionIndex { display: none; }
+  .competitionCopy h4 { font-size: 26px; }
+  .team { font-size: 9px; gap: 7px; }
+  .description { font-size: 12px; line-height: 1.85; margin-top: 13px; }
+  .skills { font-size: 8px; margin-top: 14px; }
+  .rank { font-size: 62px; }
+  .rank > span { padding-top: 5px; margin-left: 4px; }
+  .rankLabel { font-size: 11px; line-height: 1.5; }
+  .rankContext { font-size: 10px; line-height: 1.6; }
+  .rankScore { font-size: 9px; }
+  .algorithmMark { font-size: 42px; }
+  .intro::before, .experience::before, .challengeWrap::before { inset-inline: -24px; }
+}
+
+@media (max-width: 370px) {
+  .content { padding-inline: 20px; }
+  .intro::before, .experience::before, .challengeWrap::before { inset-inline: -20px; }
+  .competition { grid-template-columns: minmax(0, 1fr) 82px; gap: 15px; }
+  .rank { font-size: 54px; }
+  .competitionCopy h4 { font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionControl { display: none; }
+  .exploreLink { transition: none; }
+}

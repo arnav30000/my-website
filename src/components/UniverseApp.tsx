@@ -17,6 +17,7 @@ import { HeroSection } from "./sections/HeroSection";
 import { AboutSection } from "./sections/AboutSection";
 import { SkillsSection } from "./sections/SkillsSection";
 import { ProjectsSection } from "./sections/Projects";
+import { HackathonsSection } from "./sections/HackathonsSection";
 import { ProofSection } from "./sections/ProofOfWork";
 import { ExperienceSection } from "./sections/ExperienceTimeline";
 import { ResumeSection } from "./sections/ResumeIntelligencePanel";
@@ -77,6 +78,7 @@ export function UniverseApp() {
           <AboutSection />
           <SkillsSection />
           <ProjectsSection />
+          <HackathonsSection />
           <ProofSection />
           <ExperienceSection />
           <ResumeSection />

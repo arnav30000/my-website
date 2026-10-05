@@ -1,0 +1,305 @@
+.sequence {
+  position: relative;
+  height: 220svh;
+  background: #030705;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  color: #f0f6f1;
+  background: linear-gradient(180deg, #030705 0%, #040a06 60%, #030705 100%);
+}
+
+.ambientGlow {
+  position: absolute;
+  inset: 1% -25% -5%;
+  z-index: -1;
+  background: radial-gradient(ellipse 35% 43% at 50% 40%, #173b20, transparent 78%);
+  pointer-events: none;
+}
+
+.horizon {
+  position: absolute;
+  top: 48%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 10%, rgb(153 197 160 / 6%), transparent 90%);
+}
+
+.intro {
+  position: absolute;
+  top: 66%;
+  right: 24px;
+  left: 24px;
+  z-index: 2;
+  margin: 0;
+  color: #e7eee8;
+  text-align: center;
+  font-size: clamp(19px, 2.2vw, 28px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.045em;
+}
+
+.intro span {
+  color: #7d9283;
+}
+
+.lockFrame {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: min(clamp(235px, 27vw, 330px), 34svh);
+  aspect-ratio: 440 / 470;
+  margin-left: calc(min(clamp(235px, 27vw, 330px), 34svh) / -2);
+  transform-origin: 50% 58%;
+}
+
+.lock {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 20px 28px rgb(0 0 0 / 45%));
+}
+
+.fragments {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  z-index: 1;
+}
+
+.fragment {
+  position: absolute;
+  display: block;
+  width: 160px;
+  margin-left: -80px;
+  color: #87b393;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sealRing {
+  position: absolute;
+  inset: 18% 0 0;
+  border: 1px solid rgb(148 227 165 / 45%);
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgb(111 190 128 / 6%), inset 0 0 30px rgb(111 190 128 / 4%);
+  pointer-events: none;
+}
+
+.statement {
+  position: absolute;
+  top: 64%;
+  left: 24px;
+  right: 24px;
+  z-index: 3;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(52px, 8.2vw, 116px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.072em;
+  text-wrap: nowrap;
+}
+
+.title span {
+  color: #d2ded4;
+}
+
+.description {
+  max-width: 430px;
+  margin: 24px auto 0;
+  color: #819687;
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  color: #8ba692;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cueLine {
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(#71927a, transparent);
+}
+
+
+.sequence[data-reduced-motion="true"] {
+  height: auto;
+}
+
+.sequence[data-reduced-motion="true"] .stage {
+  position: relative;
+  height: min(850px, 100svh);
+  min-height: 620px;
+}
+
+@media (min-width: 1500px) {
+  .lockFrame {
+    top: 17%;
+    width: min(38svh, 410px);
+    margin-left: max(-19svh, -205px);
+  }
+}
+
+@media (max-width: 640px) {
+  .sequence {
+    height: 185svh;
+  }
+
+  .stage {
+    min-height: 600px;
+  }
+
+  .lockFrame {
+    top: 21%;
+    width: min(64vw, 270px, 32svh);
+    margin-left: calc(min(64vw, 270px, 32svh) / -2);
+  }
+
+  .intro {
+    top: 66%;
+    font-size: 18px;
+  }
+
+  .fragment {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .fragments {
+    transform: scale(0.55);
+  }
+
+  .statement {
+    top: 62%;
+  }
+
+  .title {
+    font-size: clamp(49px, 13vw, 76px);
+    line-height: 0.99;
+    letter-spacing: -0.065em;
+    text-wrap: balance;
+  }
+
+  .description {
+    max-width: 280px;
+    margin-top: 22px;
+    font-size: 14px;
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+}
+
+@media (max-height: 660px) and (min-width: 641px) {
+  .lockFrame {
+    top: 14%;
+    width: 235px;
+    margin-left: -117.5px;
+  }
+
+  .intro {
+    top: 66%;
+    font-size: 19px;
+  }
+
+  .title {
+    font-size: 65px;
+  }
+
+  .description {
+    margin-top: 16px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sequence {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+  }
+}
+
+@media (max-height: 540px) {
+  .stage {
+    min-height: 0;
+  }
+
+  .lockFrame {
+    top: 15%;
+    width: 160px;
+    margin-left: -80px;
+  }
+
+  .intro {
+    top: 73%;
+    font-size: 16px;
+  }
+
+  .statement {
+    top: 65%;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .description {
+    max-width: 440px;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+
+  .scrollCue {
+    display: none;
+  }
+
+  .sequence[data-reduced-motion="true"] .stage {
+    min-height: 450px;
+  }
+}

@@ -15,6 +15,7 @@ const HELP = [
   "  help       show this list",
   "  about      jump to about",
   "  projects   jump to projects",
+  "  hackathons jump to hackathons & CTFs",
   "  skills     jump to skills",
   "  resume     download resume",
   "  beyond     jump to beyond code",
@@ -68,6 +69,11 @@ export function MiniTerminal() {
       case "skills":
       case "open skills":
         navigate("skills", "skills");
+        break;
+      case "hackathons":
+      case "ctf":
+      case "open hackathons":
+        navigate("hackathons", "hackathons & CTFs");
         break;
       case "resume":
       case "open resume":

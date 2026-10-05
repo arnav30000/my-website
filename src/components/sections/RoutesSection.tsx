@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 const PATHS = {
   professional: {
     label: "Professional Path",
-    blurb: "Resume → Skills → Projects → Experience → Contact",
-    ids: ["intelligence", "skills", "projects", "experience", "contact"],
+    blurb: "Resume → Skills → Projects → Hackathons → Experience → Contact",
+    ids: ["intelligence", "skills", "projects", "hackathons", "experience", "contact"],
     accent: "#4C7DFF",
   },
   creative: {

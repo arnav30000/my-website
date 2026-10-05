@@ -1,0 +1,4 @@
+.frame { position: absolute; inset: 0; pointer-events: none; }
+.canvas { position: sticky; top: 0; display: block; width: 100%; height: 100svh; opacity: .9; }
+.veil { position: absolute; inset: 0; background: linear-gradient(180deg, #03050a 0, transparent 160px, transparent calc(100% - 240px), #020805 100%); }
+@media (max-width: 767px) { .canvas { opacity: .76; } }
