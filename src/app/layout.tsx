@@ -30,7 +30,7 @@ const graph = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head><link rel="preload" href="/type/dmsans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
+      <head><style>{"@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }"}</style><link rel="preload" href="/type/dmsans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
       <body id="top">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />
         <a className="skip-link" href="#content-start">Skip to content</a>

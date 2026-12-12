@@ -1,0 +1,257 @@
+.study {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 0;
+  color: var(--paper);
+  align-self: center;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 640/490;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage[data-inspect] {
+  cursor: col-resize;
+  touch-action: pan-y;
+}
+.grid {
+  position: absolute;
+  inset: -3% -1% -3%;
+  opacity: 0.62;
+  background-image: linear-gradient(#59644b35 1px, transparent 1px),
+    linear-gradient(90deg, #59644b35 1px, transparent 1px);
+  background-position: center;
+  background-size: clamp(29px, 2.7vw, 43px) clamp(29px, 2.7vw, 43px);
+  mask-image: radial-gradient(
+    ellipse at center,
+    #000 30%,
+    #0009 65%,
+    transparent 83%
+  );
+}
+.object,
+.drawing {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.object img,
+.drawing img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stage[data-inspect] .object {
+  clip-path: inset(0 0 0 var(--cut));
+}
+.drawing {
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+.cutLine {
+  position: absolute;
+  left: var(--cut);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--acid);
+  box-shadow: 0 0 10px #d6f87336;
+  pointer-events: none;
+}
+.cutLine::before,
+.cutLine::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  background: var(--acid);
+  transform: rotate(45deg);
+}
+.cutLine::before {
+  top: 0;
+}
+.cutLine::after {
+  bottom: 0;
+}
+.crossA,
+.crossB,
+.crossC,
+.crossD {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  color: #939984;
+  opacity: 0.65;
+  pointer-events: none;
+}
+.crossA,
+.crossB {
+  top: 3%;
+}
+.crossA,
+.crossC {
+  left: 2%;
+}
+.crossB,
+.crossD {
+  right: 2%;
+}
+.crossC,
+.crossD {
+  bottom: 3%;
+}
+.crossA::before,
+.crossB::before,
+.crossC::before,
+.crossD::before,
+.crossA::after,
+.crossB::after,
+.crossC::after,
+.crossD::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.crossA::before,
+.crossB::before,
+.crossC::before,
+.crossD::before {
+  left: 0;
+  top: 5px;
+  width: 11px;
+  height: 1px;
+}
+.crossA::after,
+.crossB::after,
+.crossC::after,
+.crossD::after {
+  left: 5px;
+  top: 0;
+  width: 1px;
+  height: 11px;
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 2% 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b7bcad;
+}
+.figureID {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.figureID i {
+  width: 17px;
+  height: 9px;
+  transform: skewX(-20deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #bccda2 0 1px,
+    transparent 1px 4px
+  );
+}
+.inspect {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.inspect span {
+  height: 18px;
+  width: 18px;
+  border: 1px solid #63685a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 13px/1 var(--mono);
+  color: var(--acid);
+}
+.inspect:hover {
+  color: var(--acid);
+}
+.inspect:hover span {
+  border-color: var(--acid);
+}
+.slice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 2%;
+  color: var(--acid);
+  font: 11px/1.1 var(--mono);
+}
+.slice input {
+  flex: 1;
+  min-width: 50px;
+  height: 32px;
+  accent-color: var(--acid);
+  cursor: ew-resize;
+}
+.slice span {
+  min-width: 4ch;
+  text-align: right;
+}
+@media (max-width: 700px) {
+  .caption {
+    margin-top: 0;
+  }
+  .study {
+    justify-self: center;
+  }
+  .grid {
+    background-size: 28px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-sweeping] .object {
+    animation: cutSolid 620ms cubic-bezier(0.22, 0.72, 0.17, 1) both;
+  }
+  .stage[data-sweeping] .drawing {
+    animation: cutDrawing 620ms cubic-bezier(0.22, 0.72, 0.17, 1) both;
+  }
+  .stage[data-sweeping] .cutLine {
+    animation: cutRegister 620ms cubic-bezier(0.22, 0.72, 0.17, 1) both;
+  }
+}
+@keyframes cutSolid {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 var(--cut));
+  }
+}
+@keyframes cutDrawing {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+  }
+}
+@keyframes cutRegister {
+  from {
+    left: 0;
+  }
+  to {
+    left: var(--cut);
+  }
+}

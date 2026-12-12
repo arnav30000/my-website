@@ -139,3 +139,23 @@ img { max-width: 100%; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
+
+/* Same-origin document navigation can carry the selected project cover into its study. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: .42s; animation-timing-function: var(--ease); }
+  ::view-transition-group(root) { animation-duration: .18s; }
+}
+
+@media (max-width: 480px) {
+  html { scroll-padding-top: 98px; }
+  .masthead-inner { grid-template-columns: 1fr auto; gap: 0; }
+  .signature { grid-column: 1; grid-row: 1; min-height: 42px; gap: 8px; }
+  .signature .ab-mark { width: 26px; }
+  .signature span { display: inline; font-size: 13px; }
+  .masthead-tools { grid-column: 2; grid-row: 1; }
+  .masthead-tools a, .masthead-tools button { min-width: 40px; min-height: 42px; }
+  .top-links { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 5px; }
+  .top-links a { min-height: 38px; padding-inline: 5px; }
+  .top-links a:first-child { margin-left: -5px; }
+  .top-links a:last-child { margin-right: -5px; }
+}

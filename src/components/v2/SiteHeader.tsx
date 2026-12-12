@@ -7,9 +7,9 @@ const pages = [
   { label: "Work", href: "/#work", detail: "Selected projects" },
   { label: "About", href: "/#about", detail: "Experience & education" },
   { label: "Lab", href: "/#lab", detail: "Interactive studies" },
+  { label: "Services", href: "/#services", detail: "Work with me" },
   { label: "Contact", href: "/#contact", detail: "Get in touch" },
   { label: "Beyond the screen", href: "/#beyond", detail: "Photography & films" },
-  { label: "Services", href: "/#services", detail: "Work with me" },
   { label: "Download CV", href: "/resume.pdf", detail: "PDF" },
 ];
 
@@ -43,7 +43,7 @@ export default function SiteHeader() {
         <div className="shell masthead-inner">
           <a className="signature" href="/" aria-label="Arnav Bhushan, homepage"><Mark /><span>Arnav Bhushan</span></a>
           <nav aria-label="Primary" className="top-links">
-            {pages.slice(0, 4).map(page => <a href={page.href} key={page.href}>{page.label}</a>)}
+            {pages.slice(0, 5).map(page => <a href={page.href} key={page.href}>{page.label}</a>)}
           </nav>
           <div className="masthead-tools">
             <a className="cv-link" href="/resume.pdf" download="Arnav-Bhushan-CV.pdf">CV <Arrow direction="down" /></a>
