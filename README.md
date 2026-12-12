@@ -1,131 +1,57 @@
-# Developer Universe — Arnav Bhushan
+# Arnav Bhushan · Portfolio V2
 
-A premium, futuristic personal portfolio built as a "mission-control" dashboard
-for SWE internship applications. Dark, glassmorphic, neon, with smooth scroll,
-3D-feel particle field, command palette, mode toggle, interactive terminal, and
-a creative "Beyond Code" layer.
+An editorial portfolio built around an original chartreuse paper sculpture. The cover, project descriptions, professional history, CV, contact details and case studies are rendered as HTML. Interactive drawing controls, the quick index and photography viewer enhance those pages in the browser.
 
-**Stack:** Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS ·
-Framer Motion · Lenis smooth scroll · custom Canvas particle field
-(no heavy 3D dependency, so it stays fast).
+## Run locally
 
----
+Use Node 22 LTS and npm with the committed lockfile.
 
-## 1. Run it locally
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+The default address is [localhost:3000](http://localhost:3000). To exercise a deployment build:
 
-Other scripts:
-
-```bash
-npm run build   # production build
-npm run start   # serve the production build
-npm run lint    # eslint
+```sh
+npm run lint
+npm test
+npm run build
+npm run typecheck
+npx playwright install chromium
+npm run test:e2e
+npm run start
 ```
 
-> Requires Node 18.18+ (Node 20+ recommended).
+The browser tests start the production build on port 3139. Set `E2E_BASE_URL` to exercise another running instance. Browser binaries are development tools and download separately. `@playwright/test` is the sole V2 package addition and is a dev dependency. The app uses the existing Next.js App Router, React, and TypeScript stack. Font files are self-hosted Latin subsets of DM Sans, Instrument Serif and IBM Plex Mono, with their SIL licenses in `public/type`.
 
----
+## Add a project
 
-## 2. Replace the resume PDF
+1. Add a record in `src/data/work.ts`. Use `workProjects` for a featured case or `archiveProjects` for an expandable archive entry. The array order controls the exhibition and next-project sequence.
+2. For a featured project, choose a stable, lowercase slug, write the product summary and your own contribution, then record one concrete engineering decision. Fill in the technology list, publicly shareable inspection nodes and verified links. Only use status or outcome claims you can substantiate.
+3. Put a permitted, privacy-reviewed product capture in `public/work/`, with its dimensions and meaningful alt text. Include a public application URL or repository where available. Style a special exhibition cover in `src/components/v2/Work.tsx` and its CSS module when the subject calls for one.
+4. Run the build. The project route, title, canonical URL, social image, sitemap entry and next-project link follow the record. Open `/work/your-slug`, check the real links and inspect the mobile crop.
 
-The download buttons serve **`public/resume.pdf`**.
+## Update the portfolio
 
-- Replace `public/resume.pdf` with your latest resume (keep the same filename),
-  **or**
-- change the `resumePdf` path in `src/data/resume.ts` if you use a different name.
+| Content | Location |
+| --- | --- |
+| Education, experience, CTF results, skills, contact details | `src/data/resume.ts` |
+| CV | Replace `public/resume.pdf` with the approved public PDF |
+| Personal photography and drone films | `src/data/interests.ts`, `public/photos/`, and the alt text and featured indices in `src/components/v2/ContactSheet.tsx` |
+| Services and project inquiry | `src/components/v2/People.tsx`, `Inquiry.tsx`, `inquiryData.ts` |
+| Home composition and type | `src/app/page.tsx`, `src/app/globals.css` and the section CSS modules in `src/components/v2/` |
+| Sculptural cover, its geometry and Lab | `src/components/v2/FoldStudy.tsx`, `Lab.tsx`, `src/lib/v2/` |
+| Share image | `public/portfolio-cover.jpg` (1200 × 630, taken from the rendered cover) |
 
-> NOTE: the current `public/resume.pdf` was seeded from your existing
-> `Arnav_Bhushan_UCC_SWE_Intern.pdf`. Swap it for whichever version you want
-> recruiters to download. **TODO: confirm / replace `public/resume.pdf`.**
+The cover still and its technical drawing share the same mesh definition. The checked-in WebP serves immediately. The optional offline rebuild in `scripts/render-fold.py` uses Blender, Node and cwebp. Visitors and Vercel builds only need the compiled assets. The Lab’s Digital Genome uses V1’s helix sampler; the full V1 scene is available from the backup tag.
 
----
+## Contact and configuration
 
-## 3. Edit professional content (resume)
+Direct email, the optional project brief and the downloadable CV work without an account or server configuration. The brief validates the input and prepares an encoded email with a subject and body. The visitor reviews and sends it in their mail application. A copyable version and the destination address are available if a mail handler is unavailable. Form edits stay in component memory. No server receives the form, no email provider is configured and no submission is recorded by the website.
 
-Everything professional lives in **`src/data/resume.ts`** — the single source of
-truth. Nothing is hardcoded in components. Edit there to update:
+The canonical default is `https://arnavbhushan.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` only if the actual production domain changes. Vercel sets `VERCEL_ENV=preview` on preview builds. This emits a noindex meta directive, disallow-all robots rules and an X-Robots-Tag header. Set `PORTFOLIO_PREVIEW=1` at **build time** to exercise this locally. No keys are required.
 
-- `profile` — name, title, tagline, summary
-- `social` — email, phone, LinkedIn, **GitHub (TODO: add link)**, resume path
-- `education`, `experience`, `projects`, `skillCategories`
-- `resumeIntelligence` — the parsed "Resume Intelligence" panel
-- project `links.demo` / `links.repo` — **TODO: add demo/repo links**
+## Editing and recovery
 
-Search the file for `TODO:` to find every placeholder.
-
----
-
-## 4. Edit personal / creative content (interests)
-
-All personal content lives in **`src/data/interests.ts`**.
-
-> No `interests.md` was provided at build time, so the creative copy is neutral
-> and marked with `TODO:`. The interest **areas** (photography, basketball,
-> drone/travel, creative identity) come from your brief. Replace the `TODO:`
-> strings with real details so nothing reads as invented.
-
-- `photography.photos` — titles + camera metadata; add real images to
-  `public/photos/` and set each `src` (e.g. `/photos/01.jpg`)
-- `basketball.traits` — the court-vision traits
-- `flightPath.stops` — drone/travel map pins (place + note + map position)
-- `creativeIdentity` — interest → SWE-quality cards
-
----
-
-## 5. Deploy on Vercel
-
-1. Push this folder to a GitHub repo.
-2. Go to <https://vercel.com/new> and import the repo.
-3. Framework preset auto-detects **Next.js** — no config needed.
-4. Click **Deploy**. Done.
-
-Or via CLI:
-
-```bash
-npm i -g vercel
-vercel          # preview deploy
-vercel --prod   # production deploy
-```
-
----
-
-## Project structure
-
-```
-src/
-  app/                      # Next.js App Router (layout, page, globals.css)
-  components/
-    sections/               # one file per page section
-    ui/                     # MagneticButton, GlowCard, AnimatedSection, …
-    3d/                     # ParticleField (canvas), OrbitalCore
-    Navbar, BootSequence, CommandPalette, ModeToggle, MiniTerminal,
-    FloatingResumeCard, Footer, UniverseApp (orchestrator)
-  data/
-    resume.ts               # ← professional source of truth
-    interests.ts            # ← personal source of truth
-  lib/                      # hooks, smooth scroll, mode context, sections registry
-public/
-  resume.pdf                # downloadable resume
-  photos/                   # your photography (placeholder)
-```
-
-## Performance & accessibility
-
-- Particle field + custom cursor are **disabled on mobile** and under
-  `prefers-reduced-motion`.
-- Heavy canvas component is **lazy-loaded** (`next/dynamic`, client-only).
-- Boot sequence shows **once per session** and is skipped under reduced motion.
-- Full keyboard support: command palette (⌘K / Ctrl+K), mode toggle, nav, terminal.
-- Semantic HTML, focus-visible rings, ARIA labels, good contrast.
-
-## Where to find TODOs
-
-```bash
-grep -rn "TODO" src public
-```
+Make V2 changes on `feature/portfolio-v2`. Use the separate preview for review. [Design decisions](DESIGN_DIRECTION.md), [release and verification notes](PORTFOLIO_V2_CHANGELOG.md) and [V1 recovery instructions](RESTORE_V1.md) accompany the implementation.

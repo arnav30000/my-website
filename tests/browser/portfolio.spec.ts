@@ -50,7 +50,7 @@ test("the fold exposes its section drawing with reduced motion and without WebGL
 
 test("the guided brief validates inputs and hands a draft to the visitor's email app", async ({ page }) => {
   await page.goto("/#contact");
-  await page.getByText("Start a project brief", { exact: true }).click();
+  await page.locator("#contact").getByText("Start a project brief", { exact: true }).click();
   await page.getByRole("button", { name: /prepare email draft/i }).click();
   await expect(page.getByLabel("Your name")).toHaveAttribute("aria-invalid", "true");
   await page.getByLabel("Your name").fill("Sample visitor");
