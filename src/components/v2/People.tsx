@@ -2,7 +2,7 @@ import Link from "next/link";
 import { competitions, education, experience, skillCategories, social } from "@/data/resume";
 import { droneVideos } from "@/data/interests";
 import { ContactSheet } from "./ContactSheet";
-import { Inquiry } from "./Inquiry";
+import { BriefLink, Inquiry } from "./Inquiry";
 import s from "./People.module.css";
 
 function Arrow({ down = false }: { down?: boolean }) {
@@ -102,7 +102,11 @@ export function Services() {
         <div className={s.servicesIntro}>
           <p className={s.kicker}>Work with me</p>
           <h2 id="services-title" className={s.display}>What I{" "}<br /><em>can build.</em></h2>
-          <p className={s.introText}>Have a first version in mind? I can help you shape the interface, build the application and get it online.</p>
+          <p className={s.introText}>Hire me to design and build a website, a product prototype or an internal tool for your team.</p>
+          <div className={s.serviceActions}>
+            <BriefLink />
+            <a className={s.textLink} href={`mailto:${social.email}`}>Email me <Arrow /></a>
+          </div>
         </div>
         <div>{offerings.map((item) => (
           <article key={item.slug} className={s.offering}>

@@ -6,6 +6,15 @@ import { buildInquiry } from "./inquiryData";
 import type { InquiryFields } from "./inquiryData";
 import s from "./People.module.css";
 
+export function BriefLink() {
+  return (
+    <a className={s.startBrief} href="#project-brief" onClick={() => {
+      const disclosure = document.getElementById("project-brief")?.closest("details");
+      if (disclosure) disclosure.open = true;
+    }}>Start a project brief <span aria-hidden="true">↓</span></a>
+  );
+}
+
 export function Inquiry({ email }: { email: string }) {
   const [errors, setErrors] = useState<Partial<Record<keyof InquiryFields, string>>>({});
   const [draft, setDraft] = useState<ReturnType<typeof buildInquiry> | null>(null);
@@ -42,7 +51,7 @@ export function Inquiry({ email }: { email: string }) {
   return (
     <details className={s.inquiry}>
       <summary><span>Start a project brief</span><span className={s.twist} aria-hidden="true">+</span></summary>
-      <p>Prepare a short email draft. You’ll review and send it in your own email app.</p>
+      <p id="project-brief" tabIndex={-1}>Prepare a short email draft. You’ll review and send it in your own email app.</p>
       <form action={`mailto:${email}`} method="post" encType="text/plain" ref={(form) => { if (form) form.noValidate = true; }} onSubmit={prepare} onChange={() => setDraft(null)}>
         <div className={s.field}>
           <label htmlFor="brief-name">Your name</label>
