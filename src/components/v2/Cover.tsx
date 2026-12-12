@@ -9,7 +9,7 @@ export default function Cover() {
         <div className="cover-grid">
           <div className="cover-identity">
             <p className="cover-kicker"><span aria-hidden="true" /> Software engineer &amp; creative developer</p>
-            <h1 id="cover-name">Arnav<br />Bhushan<span className="cover-dot">.</span></h1>
+            <h1 id="cover-name" aria-label="Arnav Bhushan"><span className="name-line"><span>Arnav</span></span><span className="name-line"><span>Bhushan<span className="cover-dot">.</span></span></span></h1>
             <p className="cover-intro">I turn ideas into <em>things that work.</em></p>
             <div className="cover-actions">
               <a className="work-action" href="#work">View selected work <Arrow direction="down" /></a>

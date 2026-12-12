@@ -53,7 +53,7 @@ export default function SiteHeader() {
           </div>
         </div>
       </header>
-      <dialog ref={dialog} className="quick-index" aria-labelledby="index-title" onClick={event => { if (event.target === dialog.current) dialog.current.close(); }} onClose={() => indexButton.current?.focus({ preventScroll: true })}>
+      <dialog ref={dialog} className="quick-index" aria-labelledby="index-title" onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
         <div className="index-interior" onKeyDown={event => {
           const links = Array.from(dialog.current?.querySelectorAll<HTMLAnchorElement>("li a") ?? []);
           const pos = links.indexOf(document.activeElement as HTMLAnchorElement);
