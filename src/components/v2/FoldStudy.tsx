@@ -6,6 +6,7 @@ import styles from "./FoldStudy.module.css";
 
 export default function FoldStudy() {
   const [inspect, setInspect] = useState(false);
+  const [peek, setPeek] = useState(false);
   const [cut, setCut] = useState(52);
   const [sweeping, setSweeping] = useState(false);
   const dragId = useRef<number | null>(null);
@@ -24,6 +25,22 @@ export default function FoldStudy() {
     );
   }
 
+  function moveLoupe(event: PointerEvent<HTMLDivElement>) {
+    const { offsetX, offsetY } = event.nativeEvent;
+    event.currentTarget.style.setProperty("--loupe-x", offsetX + "px");
+    event.currentTarget.style.setProperty("--loupe-y", offsetY + "px");
+  }
+
+  function enterStudy(event: PointerEvent<HTMLDivElement>) {
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    if (inspect || event.pointerType === "touch" || !finePointer.matches)
+      return;
+    moveLoupe(event);
+    setPeek(true);
+  }
+
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     if (!inspect || event.button !== 0) return;
     setSweeping(false);
@@ -33,6 +50,7 @@ export default function FoldStudy() {
   }
 
   function toggleInspection() {
+    setPeek(false);
     if (!inspect) {
       setCut(52);
       setSweeping(true);
@@ -52,9 +70,12 @@ export default function FoldStudy() {
         className={styles.stage}
         data-inspect={inspect || undefined}
         data-sweeping={(inspect && sweeping) || undefined}
+        onPointerEnter={enterStudy}
+        onPointerLeave={() => setPeek(false)}
         onPointerDown={startDrag}
         onPointerMove={(event) => {
           if (dragId.current === event.pointerId) placeCut(event);
+          else if (peek && !inspect) moveLoupe(event);
         }}
         onLostPointerCapture={() => {
           dragId.current = null;
@@ -77,24 +98,30 @@ export default function FoldStudy() {
             draggable={false}
           />
         </div>
-        {inspect && (
-          <>
-            <div className={styles.drawing} aria-hidden="true">
-              <Image
-                src="/studies/fold-001-drawing.svg"
-                width={640}
-                height={490}
-                alt=""
-                unoptimized
-                draggable={false}
-              />
-            </div>
-            <span
-              className={styles.cutLine}
-              aria-hidden="true"
-              onAnimationEnd={() => setSweeping(false)}
+        {(inspect || peek) && (
+          <div
+            className={inspect ? styles.drawing : styles.loupe}
+            aria-hidden="true"
+          >
+            <Image
+              src="/studies/fold-001-drawing.svg"
+              width={640}
+              height={490}
+              alt=""
+              unoptimized
+              draggable={false}
             />
-          </>
+          </div>
+        )}
+        {peek && !inspect && (
+          <i aria-hidden="true" className={styles.aperture} />
+        )}
+        {inspect && (
+          <span
+            className={styles.cutLine}
+            aria-hidden="true"
+            onAnimationEnd={() => setSweeping(false)}
+          />
         )}
       </div>
       <figcaption className={styles.caption}>

@@ -152,6 +152,11 @@ export default function LabInstrument({
           />
         </label>
       </div>
+      <p className={styles.method}>
+        {isGenome
+          ? "Two strands wind seven times around one axis. Phase turns them around that axis, and radius changes how far they sit from it."
+          : "Each sheet follows the same curved spine. Twist turns the paper around the spine, and spacing pushes the sections outward."}
+      </p>
     </>
   );
 }

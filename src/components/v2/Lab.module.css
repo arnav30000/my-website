@@ -257,3 +257,10 @@
   padding: 4px 0;
   scroll-margin-block: 100px;
 }
+
+.method {
+  margin: 0 0 15px;
+  max-width: 62ch;
+  color: #c6ccbe;
+  font: 14px/1.5 var(--sans);
+}
