@@ -102,7 +102,7 @@ export function Services() {
         <div className={s.servicesIntro}>
           <p className={s.kicker}>Work with me</p>
           <h2 id="services-title" className={s.display}>What I{" "}<br /><em>can build.</em></h2>
-          <p className={s.introText}>I work with founders, small teams and individuals on the design and engineering of web products.</p>
+          <p className={s.introText}>Have a first version in mind? I can help you shape the interface, build the application and get it online.</p>
         </div>
         <div>{offerings.map((item) => (
           <article key={item.slug} className={s.offering}>
