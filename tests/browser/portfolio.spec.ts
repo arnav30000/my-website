@@ -135,7 +135,7 @@ test("the services link opens the brief and the evidence desk exposes real selec
   await expect(desk.getByRole("radio").first()).toBeChecked();
   await desk.getByRole("radio").first().focus();
   await page.keyboard.press("ArrowRight");
-  await expect(desk.getByRole("heading", { name: "The case can wait." })).toBeVisible();
+  await expect(desk.getByText("The case can wait.", { exact: true })).toBeVisible();
   await desk.locator("summary").click();
   await expect(desk.getByRole("group")).toHaveCount(0);
 });
