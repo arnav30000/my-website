@@ -12,7 +12,6 @@ export interface SocialLinks {
   email: string;
   phone: string;
   linkedin: string;
-  /** null until a real profile URL is confirmed — the resume PDF links the word "GitHub" but the underlying URL isn't extractable from it. */
   github: string | null;
   resumePdf: string; // path inside /public
 }
@@ -75,6 +74,7 @@ export interface EducationItem {
   start: string;
   end: string;
   notes: string;
+  scholarship: string;
   modules: string[];
 }
 
@@ -162,7 +162,7 @@ export const social: SocialLinks = {
   email: "hiitsarnav@gmail.com",
   phone: "+353 89 962 8278",
   linkedin: "https://www.linkedin.com/in/arnav-bhushan-932a9930b/",
-  github: null, // TODO: Add real GitHub profile URL — the resume links the word "GitHub" but no URL is extractable from the PDF
+  github: "https://github.com/arnav30000",
   resumePdf: "/resume.pdf",
 };
 
@@ -172,6 +172,7 @@ export const education: EducationItem = {
   start: "2024",
   end: "2028",
   notes: "First-class honours trajectory.",
+  scholarship: "College of Science, Engineering and Food Science Undergraduate Scholarship",
   modules: [
     "Algorithms",
     "Data Structures",
@@ -195,6 +196,7 @@ export const experience: ExperienceItem[] = [
     bullets: [
       "Building the company website in React (Next.js) and Tailwind CSS, focused on reusable component architecture and responsive layouts shipped to production.",
       "Collaborating with design and product on UI implementation, working iteratively through code review in a small engineering team.",
+      "Developing a tiffin delivery application and an accompanying ERP system for delivery operations.",
     ],
     tech: ["React", "Next.js", "Tailwind CSS"],
     impact: "Production frontend with modern React patterns",
@@ -207,7 +209,7 @@ export const experience: ExperienceItem[] = [
     start: "Mar 2024",
     end: "Aug 2024",
     bullets: [
-      "Trained RNN, LSTM, and hybrid transformer models for the AURORA AI framework alongside senior engineers; contributed code reviewed in production.",
+      "Trained RNN, LSTM, and hybrid transformer models for the AURORA AI framework alongside senior engineers, contributing code reviewed in production.",
       "Prepared image datasets for CNN and GAN training, including preprocessing pipelines across multiple neural network architectures.",
       "Contributed to architecture and development of an end-to-end ELDT e-learning platform, internal ERP tools, and AI fintech systems.",
     ],
