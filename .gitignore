@@ -11,3 +11,6 @@ next-env.d.ts
 .claude/
 tsconfig.tsbuildinfo
 /cameraphotos
+
+/playwright-report/
+/test-results/
