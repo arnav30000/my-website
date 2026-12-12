@@ -7,4 +7,3 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}/work/${project.slug}`, priority: 0.8,
   }))];
 }
-

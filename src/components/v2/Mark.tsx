@@ -14,4 +14,3 @@ export function Arrow({ direction = "up-right" }: { direction?: "up-right" | "do
     </svg>
   );
 }
-

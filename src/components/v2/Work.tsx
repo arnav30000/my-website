@@ -57,13 +57,14 @@ export default function Work() {
         <div className={styles.exhibition}>
           {workProjects.map((project) => (
             <article key={project.slug} className={styles.exhibit}>
-              <a className={styles.projectLink} href={`/work/${project.slug}`} aria-label={`Read the ${project.title} case study`}>
+              <a className={styles.projectLink} href={`/work/${project.slug}`}>
                 <div className={styles.cover} style={{ viewTransitionName: `project-${project.slug}` }}><ProjectCover project={project} /></div>
                 <div className={styles.caption}>
                   <div>
                     <p className={styles.category}>{project.discipline}</p>
                     <h3>{project.title}</h3>
                   </div>
+                  <span className="sr-only">Read case study</span>
                   <span className={styles.openArrow} aria-hidden="true">↗</span>
                 </div>
               </a>

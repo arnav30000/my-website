@@ -65,7 +65,7 @@ export default function SiteHeader() {
             links[0]?.click();
           }
         }}>
-          <header><h2 id="index-title">Quick index</h2><button type="button" onClick={() => dialog.current?.close()} aria-label="Close quick index">Esc</button></header>
+          <header><h2 id="index-title">Quick index</h2><button type="button" onClick={() => dialog.current?.close()} aria-label="Close quick index">Close</button></header>
           <label className="sr-only" htmlFor="index-search">Filter destinations</label>
           <input id="index-search" type="search" placeholder="Find a section…" value={query} onChange={event => setQuery(event.target.value)} autoComplete="off" />
           <ul>{results.map(page => <li key={page.href}><a href={page.href} download={page.href.endsWith(".pdf") ? "Arnav-Bhushan-CV.pdf" : undefined} onClick={() => dialog.current?.close()}>{page.label}<small>{page.detail}</small></a></li>)}</ul>
@@ -75,4 +75,3 @@ export default function SiteHeader() {
     </>
   );
 }
-

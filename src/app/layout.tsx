@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { social, education } from "@/data/resume";
-import { IS_PREVIEW, SITE_URL } from "@/lib/site";
+import { IS_PREVIEW, SITE_URL, socialImage } from "@/lib/site";
 import SiteHeader from "@/components/v2/SiteHeader";
 import { Mark, Arrow } from "@/components/v2/Mark";
 import "./globals.css";
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Arnav Bhushan" }],
   alternates: { canonical: "/" },
   robots: IS_PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
-  openGraph: { type: "website", siteName: "Arnav Bhushan", title, description, url: "/", images: [{ url: "/portfolio-cover.jpg", width: 1200, height: 630, alt: "Arnav Bhushan's portfolio and algorithmic fold study" }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/portfolio-cover.jpg"] },
+  openGraph: { type: "website", siteName: "Arnav Bhushan", title, description, url: "/", images: [{ url: socialImage("/portfolio-cover.jpg"), width: 1200, height: 630, alt: "Arnav Bhushan's portfolio and algorithmic fold study" }] },
+  twitter: { card: "summary_large_image", title, description, images: [socialImage("/portfolio-cover.jpg")] },
 };
 
 export const viewport: Viewport = { themeColor: "#151613", width: "device-width", initialScale: 1 };
@@ -45,4 +45,3 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-

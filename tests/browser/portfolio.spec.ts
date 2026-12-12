@@ -4,7 +4,7 @@ test("a case can be opened, shared, revisited and exited through browser history
   await page.goto("/");
   await page.getByRole("link", { name: "View selected work" }).click();
   await expect(page).toHaveURL(/#work$/);
-  await page.getByRole("link", { name: "Read the HARI case study" }).click();
+  await page.getByRole("link", { name: /HARI.*Read case study/i }).click();
   await expect(page).toHaveURL(/\/work\/hari$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("HARI");
   await expect(page.getByRole("link", { name: /launch investigation/i })).toHaveAttribute("href", "https://hari-keycard-investigation.vercel.app/");
@@ -83,7 +83,7 @@ test("essential content and case links render without JavaScript", async ({ brow
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Bhushan");
   await expect(page.locator("#about")).toContainText("University College Cork");
   await expect(page.locator("#contact a[href^='mailto:']").first()).toBeVisible();
-  await page.getByRole("link", { name: "Read the LastingWords case study" }).click();
+  await page.getByRole("link", { name: /LastingWords.*Read case study/i }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("LastingWords");
   await context.close();
 });
@@ -121,4 +121,21 @@ test("archive entries and technical inspection can be read with the keyboard", a
   await flow.getByRole("radio").first().focus();
   await page.keyboard.press("ArrowRight");
   await expect(flow.getByRole("radio").nth(1)).toBeChecked();
+});
+
+test("the services link opens the brief and the evidence desk exposes real selectable artifacts", async ({ page }) => {
+  await page.goto("/#services");
+  await page.getByRole("link", { name: "Start a project brief" }).click();
+  await expect(page).toHaveURL(/#project-brief$/);
+  await expect(page.getByLabel("Your name")).toBeVisible();
+  await page.goto("/work/hari");
+  const desk = page.locator("details").filter({ hasText: "Inspect the exhibits" });
+  await desk.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(desk.getByRole("radio").first()).toBeChecked();
+  await desk.getByRole("radio").first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(desk.getByRole("heading", { name: "The case can wait." })).toBeVisible();
+  await desk.locator("summary").click();
+  await expect(desk.getByRole("group")).toHaveCount(0);
 });

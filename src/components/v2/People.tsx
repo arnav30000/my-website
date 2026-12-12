@@ -81,7 +81,7 @@ export function Beyond() {
         <div className={s.filmRow}>
           <h3 className={s.kicker}>Drone films <small>DJI Mini 4 Pro</small></h3>
           <ul>{droneVideos.map((video) => (
-            <li key={video.id}><a href={`https://youtu.be/${video.youtubeId}`} aria-label={`Watch ${video.title} on YouTube`}>{video.location} <Arrow /></a></li>
+            <li key={video.id}><a href={`https://youtu.be/${video.youtubeId}`} aria-label={`${video.location} — watch ${video.title} on YouTube`}>{video.location} <Arrow /></a></li>
           ))}</ul>
         </div>
       </div>

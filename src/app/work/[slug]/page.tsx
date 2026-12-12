@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { socialImage } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { workProjects, type WorkProject } from "@/data/work";
 import styles from "./study.module.css";
@@ -29,9 +30,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     alternates: { canonical: path },
     openGraph: {
       type: "article", title, description: project.summary, url: path,
-      images: [{ url: project.image.src, width: project.image.width, height: project.image.height, alt: project.image.alt }],
+      images: [{ url: socialImage(project.image.src), width: project.image.width, height: project.image.height, alt: project.image.alt }],
     },
-    twitter: { card: "summary_large_image", title, description: project.summary, images: [project.image.src] },
+    twitter: { card: "summary_large_image", title, description: project.summary, images: [socialImage(project.image.src)] },
   };
 }
 

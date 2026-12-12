@@ -11,6 +11,5 @@ export function CorkTime() {
     const interval = window.setInterval(tick, 30_000);
     return () => window.clearInterval(interval);
   }, []);
-  return <span className="cork-time" aria-label={time ? `Local time in Cork, ${time}` : undefined}>{time}</span>;
+  return time ? <time className="cork-time" dateTime={time}><span className="sr-only">Local time in Cork </span>{time}</time> : <span className="cork-time" />;
 }
-
