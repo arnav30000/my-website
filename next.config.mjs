@@ -9,11 +9,16 @@ const nextConfig = {
     // and cache, which is what the Hobby plan's image-optimization quota is
     // metered on — most portfolio-scale image needs never require the
     // largest default sizes (1920px+) this app has no full-bleed images.
-    deviceSizes: [420, 640, 828, 1080],
-    imageSizes: [256, 384, 640],
+    deviceSizes: [420, 640, 828, 1080, 1440],
+    imageSizes: [256, 384],
   },
   async headers() {
+    const isPreview = process.env.VERCEL_ENV === "preview" || process.env.PORTFOLIO_PREVIEW === "1";
     return [
+      ...(isPreview ? [{
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      }] : []),
       {
         // Filenames here are content-stable (only replaced by hand, not
         // rebuilt per deploy), so a long immutable cache is safe and keeps

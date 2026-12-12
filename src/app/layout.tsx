@@ -1,101 +1,48 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { social, education } from "@/data/resume";
+import { IS_PREVIEW, SITE_URL } from "@/lib/site";
+import SiteHeader from "@/components/v2/SiteHeader";
+import { Mark, Arrow } from "@/components/v2/Mark";
 import "./globals.css";
-import { education, profile, social } from "@/data/resume";
-import { SITE_URL } from "@/lib/site";
 
-const sans = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const SITE_TITLE = `${profile.name} | Computer Science & Software Engineering`;
-const SITE_DESCRIPTION =
-  "Portfolio of Arnav Bhushan, a Computer Science student at University College Cork building software, AI and cloud-based systems.";
-
+const title = "Arnav Bhushan — Software Engineer & Creative Developer";
+const description = "Selected software projects, interactive experiments and photography by Arnav Bhushan, an independent developer and computer science student in Cork, Ireland.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  keywords: [
-    "Arnav Bhushan",
-    "Software Engineer Intern",
-    "Computer Science",
-    "University College Cork",
-    "portfolio",
-    "full-stack",
-    "digital genome",
+  title: { default: title, template: "%s · Arnav Bhushan" },
+  description,
+  authors: [{ name: "Arnav Bhushan" }],
+  alternates: { canonical: "/" },
+  robots: IS_PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
+  openGraph: { type: "website", siteName: "Arnav Bhushan", title, description, url: "/", images: [{ url: "/portfolio-cover.jpg", width: 1200, height: 630, alt: "Arnav Bhushan's portfolio and algorithmic fold study" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/portfolio-cover.jpg"] },
+};
+
+export const viewport: Viewport = { themeColor: "#151613", width: "device-width", initialScale: 1 };
+
+const graph = {
+  "@context": "https://schema.org", "@graph": [
+    { "@type": "Person", "@id": SITE_URL + "/#arnav", name: "Arnav Bhushan", jobTitle: "Software Engineer", url: SITE_URL, sameAs: [social.linkedin, "https://github.com/arnav30000"], affiliation: { "@type": "CollegeOrUniversity", name: education.institution } },
+    { "@type": "WebSite", url: SITE_URL, name: "Arnav Bhushan", author: { "@id": SITE_URL + "/#arnav" } },
   ],
-  authors: [{ name: profile.name }],
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    type: "website",
-    url: SITE_URL,
-  },
 };
-
-export const viewport: Viewport = {
-  themeColor: "#03050a",
-  width: "device-width",
-  initialScale: 1,
-};
-
-/**
- * Person + WebSite structured data (schema.org, JSON-LD). Lets search engines
- * parse who this site is about and what it links to without inferring it from prose.
- */
-function buildStructuredData() {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        name: profile.name,
-        jobTitle: profile.title,
-        description: profile.summary,
-        email: `mailto:${social.email}`,
-        url: SITE_URL,
-        sameAs: [social.linkedin],
-        alumniOf: {
-          "@type": "CollegeOrUniversity",
-          name: education.institution,
-        },
-      },
-      {
-        "@type": "WebSite",
-        name: SITE_TITLE,
-        description: SITE_DESCRIPTION,
-        url: SITE_URL,
-        author: { "@type": "Person", name: profile.name },
-      },
-    ],
-  };
-}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body className="font-sans antialiased">
-        <script
-          type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(buildStructuredData()).replace(/</g, "\\u003c"),
-          }}
-        />
-        {children}
+    <html lang="en">
+      <head><link rel="preload" href="/type/dmsans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" /></head>
+      <body id="top">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />
+        <a className="skip-link" href="#content-start">Skip to content</a>
+        <SiteHeader />
+        <div id="content-start" tabIndex={-1}>{children}</div>
+        <footer className="colophon"><div className="shell colophon-inner">
+          <a href="/" aria-label="Arnav Bhushan, homepage"><Mark /> <span>Arnav Bhushan</span></a>
+          <span className="folio-edition">Independent portfolio · Vol. 02</span>
+          <a href="#top">Back to top <span className="up-arrow"><Arrow direction="down" /></span></a>
+        </div></footer>
       </body>
     </html>
   );
 }
+

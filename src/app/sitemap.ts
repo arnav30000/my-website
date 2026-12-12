@@ -1,14 +1,10 @@
 import type { MetadataRoute } from "next";
+import { workProjects } from "@/data/work";
 import { SITE_URL } from "@/lib/site";
 
-/** A single-page app has one crawlable URL; in-page anchors aren't distinct documents. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_URL,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return [{ url: SITE_URL, priority: 1 }, ...workProjects.map(project => ({
+    url: `${SITE_URL}/work/${project.slug}`, priority: 0.8,
+  }))];
 }
+
