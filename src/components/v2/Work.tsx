@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { archiveProjects, workProjects, type WorkProject } from "@/data/work";
 import styles from "./Work.module.css";
 
@@ -57,8 +56,8 @@ export default function Work() {
         <div className={styles.exhibition}>
           {workProjects.map((project) => (
             <article key={project.slug} className={styles.exhibit}>
-              <Link className={styles.projectLink} href={`/work/${project.slug}`} aria-label={`Read the ${project.title} case study`}>
-                <div className={styles.cover}><ProjectCover project={project} /></div>
+              <a className={styles.projectLink} href={`/work/${project.slug}`} aria-label={`Read the ${project.title} case study`}>
+                <div className={styles.cover} style={{ viewTransitionName: `project-${project.slug}` }}><ProjectCover project={project} /></div>
                 <div className={styles.caption}>
                   <div>
                     <p className={styles.category}>{project.discipline}</p>
@@ -66,7 +65,7 @@ export default function Work() {
                   </div>
                   <span className={styles.openArrow} aria-hidden="true">↗</span>
                 </div>
-              </Link>
+              </a>
               <p className={styles.summary}>{project.summary}</p>
             </article>
           ))}

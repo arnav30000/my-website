@@ -63,7 +63,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   return (
     <main id="main-content" className={styles.study}>
       <div className="shell">
-        <Link className={styles.back} href="/#work"><span aria-hidden="true">←</span> Selected work</Link>
+        <a className={styles.back} href="/#work"><span aria-hidden="true">←</span> Selected work</a>
         <div className={styles.intro}>
           <div>
             <p className={styles.meta}>{[project.discipline, project.subtitle].filter(Boolean).join(" / ")}</p>
@@ -75,7 +75,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <div className={styles.links}>{project.links.map((link) => <a key={link.href} href={link.href}>{link.label} <span aria-hidden="true">↗</span></a>)}</div>
           </div>
         </div>
-        <figure className={styles.heroImage} data-project={project.slug}>
+        <figure className={styles.heroImage} data-project={project.slug} style={{ viewTransitionName: `project-${project.slug}` }}>
           <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} sizes="(max-width: 1600px) 84vw, 1310px" priority />
           <figcaption>{project.slug === "hari" ? "Case file #001 / Public briefing" : project.slug === "lastingwords" ? "Product capture / Compose a message" : "Production capture / Homepage"}</figcaption>
         </figure>
@@ -98,7 +98,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </figure>)}</div>
         </details>}
         <nav className={styles.studyNav} aria-label="Case study navigation">
-          <Link className={styles.back} href="/#work">← All projects</Link>
+          <a className={styles.back} href="/#work">← All projects</a>
           <Link href={`/work/${next.slug}`}><span className={styles.meta}>Next project</span><strong>{next.title} <span aria-hidden="true">↗</span></strong></Link>
         </nav>
       </div>

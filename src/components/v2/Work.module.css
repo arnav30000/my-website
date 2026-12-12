@@ -49,7 +49,7 @@
 .letterRule { height: 1px; background: #a7aba0; display: block; margin: 6% 0 5%; }
 .stationery img { width: 100%; height: auto; display: block; }
 .envelopeFront { left: 12%; top: 31%; width: 76%; height: 60%; clip-path: polygon(0 0, 50% 49%, 100% 0, 100% 100%, 0 100%); background: conic-gradient(from 58deg at 50% 49%, #e0cdb1 0deg 76deg, #d7bfa0 77deg 166deg, #e4cfb0 167deg 230deg, #e4cfb0 231deg); }
-.envelopeSeal { position: absolute; top: 58%; left: 46%; border-radius: 100%; width: 8.8%; aspect-ratio: 1; display: grid; place-items: center; background: #65755e; color: #dfe4d7; font: italic 400 clamp(.48rem, 2.3cqw, 1.2rem) var(--serif, Georgia, serif); transform: rotate(-8deg); box-shadow: inset 0 0 0 2px #748169, .2cqw .4cqw .3cqw #6a695c50; }
+.envelopeSeal { position: absolute; top: 58%; left: 46%; border-radius: 100%; width: 8.8%; aspect-ratio: 1; display: grid; place-items: center; background: #4e614b; color: #fff9eb; font: italic 400 clamp(.48rem, 2.3cqw, 1.2rem) var(--serif, Georgia, serif); transform: rotate(-8deg); box-shadow: inset 0 0 0 2px #748169, .2cqw .4cqw .3cqw #6a695c50; }
 .duniya { background: linear-gradient(135deg, #c8bc97, #9e9c74); }
 .training { background: linear-gradient(135deg, #a0aaba, #667689); }
 .browser { position: absolute; width: 87%; top: 13%; left: 6.5%; box-shadow: 0 1.5vw 2.4vw -.8vw #252b265a; overflow: hidden; border-radius: .22rem .22rem 0 0; transition: transform .45s cubic-bezier(.2,.72,.18,1); }
