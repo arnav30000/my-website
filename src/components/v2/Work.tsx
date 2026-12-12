@@ -32,10 +32,11 @@ function ProjectCover({ project }: { project: WorkProject }) {
       </div>
     );
   }
+  const coverCaption = project.links[0] ? new URL(project.links[0].href).hostname.replace(/^www\./, "") : project.title;
   return (
     <div className={project.slug === "duniya" ? styles.duniya : styles.training} aria-hidden="true">
       <div className={styles.browser}>
-        <div className={styles.browserBar}><i /><i /><i /><span>{new URL(project.links[0].href).hostname.replace(/^www\./, "")}</span></div>
+        <div className={styles.browserBar}><i /><i /><i /><span>{coverCaption}</span></div>
         <Image src={project.image.src} alt="" width={project.image.width} height={project.image.height} sizes="(max-width: 640px) 85vw, 42vw" />
       </div>
     </div>

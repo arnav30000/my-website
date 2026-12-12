@@ -16,7 +16,7 @@
 .links a + a { background: transparent; color: var(--ink,#151613); }
 .links a:hover { background: var(--acid,#d6f873); color: var(--ink,#151613); }
 .heroImage { padding: clamp(.85rem,3vw,3rem) clamp(.85rem,5vw,6rem) 0; overflow: hidden; background: #a1aa91; }
-.heroImage[data-project="hari"] { background: #8a715f; }
+.heroImage[data-project="hari"] { background: #796151; }
 .heroImage[data-project="eldtcertify"] { background: #8895a4; }
 .heroImage[data-project="duniya"] { background: #b2ac8b; }
 .heroImage img { width: 100%; height: auto; max-height: 72vh; object-fit: contain; display: block; }

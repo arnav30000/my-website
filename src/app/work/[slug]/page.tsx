@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { workProjects, type WorkProject } from "@/data/work";
 import styles from "./study.module.css";
+import EvidenceDesk from "./EvidenceDesk";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -79,6 +80,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} sizes="(max-width: 1600px) 84vw, 1310px" priority />
           <figcaption>{project.slug === "hari" ? "Case file #001 / Public briefing" : project.slug === "lastingwords" ? "Product capture / Compose a message" : "Production capture / Homepage"}</figcaption>
         </figure>
+        {project.slug === "hari" && <EvidenceDesk />}
         <section className={styles.build} aria-labelledby="build-title">
           <h2 id="build-title">Behind<br className={styles.break} /> the <em>build.</em></h2>
           <div className={styles.notes}>

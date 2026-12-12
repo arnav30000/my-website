@@ -1,0 +1,44 @@
+.desk { background: #201b23; color: #f4eee8; margin: clamp(1.2rem, 3vw, 2.6rem) 0; }
+.drawer { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; list-style: none; padding: clamp(1.3rem,3vw,3.3rem); background: linear-gradient(112deg, #282229 30%, #32272f); border-left: 4px solid #c998b6; }
+.drawer::-webkit-details-marker { display: none; }
+.overline, .board legend, .exhibit label small { display: block; font: 500 .65rem/1.4 var(--mono,ui-monospace,monospace); letter-spacing: .12em; text-transform: uppercase; }
+.overline, .board legend { color: #d4b5ce; }
+.drawer strong { display: block; font: 500 clamp(1.7rem,3.5vw,3.5rem)/1.15 var(--sans,Arial,sans-serif); letter-spacing: -.055em; margin-top: .25em; }
+.drawer em { font: italic 400 1em var(--serif,Georgia,serif); letter-spacing: -.035em; }
+.handle { position: relative; border-radius: 50%; width: 44px; height: 44px; flex: 0 0 auto; border: 1px solid #998899; }
+.handle::before, .handle::after { content: ""; position: absolute; top: calc(50% - .5px); left: calc(50% - 7px); width: 14px; height: 1px; background: #f3eaf0; }
+.handle::after { transform: rotate(90deg); transition: transform .22s; }
+.desk[open] .handle::after { transform: rotate(0); }
+.closeText, .desk[open] .openText { display: none; }
+.desk[open] .closeText { display: inline; }
+.board { margin: 0; padding: 0 clamp(1.3rem,3vw,3.3rem) clamp(1.3rem,3vw,3.3rem); border: 0; min-width: 0; display: grid; gap: .6rem clamp(1.3rem,2.8vw,3rem); grid-template-columns: minmax(10rem,.6fr) minmax(0,1.5fr); grid-template-rows: auto auto 1fr; align-items: start; }
+.board legend { width: 100%; border-top: 1px solid #514553; padding: clamp(1.1rem,2vw,1.8rem) 0 1rem; }
+.exhibit { display: contents; }
+.exhibit input { width: 1px; height: 1px; position: absolute; clip-path: inset(50%); overflow: hidden; }
+.exhibit label { display: flex; grid-column: 1; align-items: center; gap: .9rem; padding: .6rem; border: 1px solid #514853; color: #ebe3eb; cursor: pointer; font: 500 clamp(.9rem,1.1vw,1.08rem)/1.3 var(--sans,Arial,sans-serif); }
+.exhibit:first-of-type label { grid-row: 1; }
+.exhibit:last-of-type label { grid-row: 2; }
+.exhibit label small { color: #cbb9ca; font-size: .6rem; margin-bottom: .3rem; }
+.thumb { display: grid; place-items: center; flex: 0 0 28%; max-width: 4.3rem; aspect-ratio: 1.5; overflow: hidden; background: #352737; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.exhibit input:checked + label { border-color: #c59ebf; background: #382c39; }
+.exhibit input:focus-visible + label, .drawer:focus-visible, .display a:focus-visible { outline: 2px solid #f2bce0; outline-offset: 3px; }
+.display { display: none; min-width: 0; grid-column: 2; grid-row: 1 / 4; }
+.exhibit input:checked ~ .display { display: block; }
+.mat { aspect-ratio: 1.75; display: grid; place-items: center; position: relative; padding: 4%; background-color: #362a35; background-image: linear-gradient(90deg,#51414c55 1px,transparent 1px),linear-gradient(#51414c55 1px,transparent 1px); background-size: 22px 22px; border: 1px solid #584858; }
+.mat img { width: 84%; height: 100%; object-fit: contain; min-height: 0; }
+.mat[data-type="keycard"] img { width: 61%; height: auto; border-radius: 6% / 10%; transform: rotate(-5deg); box-shadow: 0 1vw 1.4vw -.6vw #110c16; }
+.display figcaption { padding-top: 1.15rem; }
+.display figcaption strong { font: italic 400 clamp(1.7rem,2.7vw,2.8rem)/1.1 var(--serif,Georgia,serif); letter-spacing: -.03em; }
+.display figcaption p { color: #dcd3da; font: 400 1rem/1.55 var(--sans,Arial,sans-serif); margin: .5rem 0 .25rem; max-width: 64ch; }
+.display figcaption a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; font-size: .9rem; }
+@media(max-width: 650px) {
+  .board { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto 1fr; gap: .9rem .5rem; }
+  .exhibit label { align-items: start; flex-direction: column; gap: .45rem; padding: .5rem; }
+  .thumb { width: 4.5rem; }
+  .exhibit:last-of-type label { grid-row: 1; grid-column: 2; }
+  .display { grid-row: 2; grid-column: 1 / -1; }
+  .display figcaption p { font-size: .95rem; }
+  .drawer { padding-inline: 1.1rem; }
+}
+@media(prefers-reduced-motion: reduce) { .handle::after { transition: none; } }
